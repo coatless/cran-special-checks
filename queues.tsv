@@ -1,0 +1,8 @@
+# queue, container, extra check setting (separated by tabs)
+gcc-san	gccsan
+clang-san	clangsan
+valgrind	valgrind
+noLD	nold
+LTO	lto
+clang23	clang23
+donttest	reference	_R_CHECK_DONTTEST_EXAMPLES_=true
