@@ -3,7 +3,7 @@ name: library
 # Keep commonly needed packages installed. Sunday compiles all of them again.
 on:
   schedule:
-    - cron: "41 5 * * *"
+    - cron: "47 7 * * *"
   workflow_dispatch:
     inputs:
       arms:

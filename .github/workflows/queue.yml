@@ -3,7 +3,7 @@ name: queue
 # Start a check for each new package and drop the results of those that left.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
