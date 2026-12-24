@@ -1,6 +1,8 @@
 name: queue
 
 # Start a check for each new package and drop the results of those that left.
+# GitHub skips many scheduled runs, so each run starts the next one an hour
+# later. The schedule is only there to begin again if that ever stops.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -10,11 +12,10 @@ permissions:
   contents: write
   actions: write
 
-concurrency: queue
-
 jobs:
   queue:
     runs-on: ubuntu-24.04
+    concurrency: queue
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
@@ -62,6 +63,40 @@ jobs:
           . bin/common.sh
           retry drop
 
+      - name: update the libraries once a day
+        run: |
+          [ "$(date -u +%H)" -ge 6 ] || exit 0
+          today=$(gh run list --workflow library.yml --created ">=$(date -u +%F)" --json databaseId --jq length)
+          [ "$today" = 0 ] || exit 0
+          rebuild=false; [ "$(date -u +%u)" != 7 ] || rebuild=true
+          gh workflow run library.yml -f rebuild="$rebuild"
+
       - name: a queue could not be read
         if: steps.compare.outputs.unread == 'true'
         run: exit 1
+
+  # The environment's wait timer holds this job back without using a runner.
+  next:
+    needs: queue
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: hourly
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: start the next run
+        run: |
+          for try in 1 2 3 4 5; do
+            [ "$try" = 1 ] || sleep 30
+            newest=$(gh run list --workflow queue.yml --limit 1 --json databaseId --jq '.[0].databaseId') || continue
+            if [ "$newest" != "$GITHUB_RUN_ID" ]; then
+              echo "run $newest is newer and starts the next one"
+              exit 0
+            fi
+            gh workflow run queue.yml --ref main && exit 0
+          done
+          exit 1

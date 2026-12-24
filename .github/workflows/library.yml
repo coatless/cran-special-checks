@@ -1,9 +1,8 @@
 name: library
 
-# Keep commonly needed packages installed. Sunday compiles all of them again.
+# Keep commonly needed packages installed. The queue workflow starts this once
+# a day, and on Sunday it compiles all of them again.
 on:
-  schedule:
-    - cron: "47 7 * * *"
   workflow_dispatch:
     inputs:
       arms:
@@ -67,9 +66,7 @@ jobs:
           REBUILD: ${{ inputs.rebuild }}
         run: |
           mode=()
-          if [ "$REBUILD" = true ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" = 7 ]; }; then
-            mode=(rebuild)
-          fi
+          [ "$REBUILD" != true ] || mode=(rebuild)
           bin/library.sh "$ARM" library.txt "${mode[@]}"
       - name: push
         env:
