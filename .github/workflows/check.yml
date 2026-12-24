@@ -1,0 +1,81 @@
+name: check
+run-name: ${{ inputs.queue }} ${{ inputs.file }} ${{ inputs.submitted }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      queue:
+        description: The queue, as in queues.tsv
+        required: true
+      file:
+        description: The tarball's name in the queue
+        required: true
+      submitted:
+        description: The time shown in CRAN's listing
+        default: by hand
+      attempt:
+        description: Which attempt this is. The third is always published.
+        default: "3"
+      url:
+        description: Where the tarball is, if it is not in the queue
+
+permissions:
+  contents: read
+
+env:
+  QUEUE: ${{ inputs.queue }}
+  FILE: ${{ inputs.file }}
+  SUBMITTED: ${{ inputs.submitted }}
+  ATTEMPT: ${{ inputs.attempt }}
+  FROM: ${{ inputs.url }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  # This job runs code nobody has reviewed yet, so it can only read.
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: add swap
+        run: |
+          sudo fallocate -l 8G /swap && sudo chmod 600 /swap
+          sudo mkswap /swap > /dev/null && sudo swapon /swap
+
+      - name: get the package
+        run: |
+          . bin/common.sh
+          [[ "$FILE" =~ ^[A-Za-z][A-Za-z0-9.]*_[0-9][0-9.-]*\.tar\.gz$ && "$QUEUE" =~ ^[A-Za-z0-9-]+$ ]]
+          retry curl -fsS -o "$RUNNER_TEMP/$FILE" "${FROM:-https://cran.r-project.org/incoming/special/$QUEUE/$FILE}"
+
+      - name: check it
+        run: bin/check.sh "$QUEUE" "$RUNNER_TEMP/$FILE" "$RUNNER_TEMP/result"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+          if-no-files-found: ignore
+
+  publish:
+    needs: check
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+
+      - name: publish the result
+        run: bin/publish.sh "$QUEUE" "$FILE" "$RUNNER_TEMP/result" "$ATTEMPT"

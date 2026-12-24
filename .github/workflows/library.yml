@@ -1,0 +1,80 @@
+name: library
+
+# Keep commonly needed packages installed. Sunday compiles all of them again.
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+    inputs:
+      arms:
+        description: Containers, such as "gccsan lto". Empty takes all of them.
+      rebuild:
+        description: Compile every package again
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: library
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      arms: ${{ steps.arms.outputs.arms }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: arms
+        env:
+          ARMS: ${{ inputs.arms }}
+        run: |
+          arms="${ARMS:-$(grep -v '^#' queues.tsv | cut -f2)}"
+          echo "arms=$(tr -s ' ' '\n' <<< "$arms" | sort -u | jq -R 'select(. != "")' | jq -cs .)" | tee -a "$GITHUB_OUTPUT"
+      - run: bin/library-list.py > library.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: list
+          path: library.txt
+
+  library:
+    needs: list
+    name: ${{ matrix.arm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: ${{ fromJSON(needs.list.outputs.arms) }}
+    env:
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: list
+      - name: add swap
+        run: |
+          sudo fallocate -l 8G /swap && sudo chmod 600 /swap
+          sudo mkswap /swap > /dev/null && sudo swapon /swap
+      - name: install the packages
+        env:
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          mode=()
+          if [ "$REBUILD" = true ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" = 7 ]; }; then
+            mode=(rebuild)
+          fi
+          bin/library.sh "$ARM" library.txt "${mode[@]}"
+      - name: push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          . bin/common.sh
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          retry docker push --quiet "$LIBRARY_IMAGE:$ARM"

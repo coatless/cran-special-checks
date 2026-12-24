@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+    paths: [bin/**, tests/**, sync.sh, queues.tsv, .github/workflows/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tests/queues-test.py
+      - run: tests/published-test.sh
+      - run: tests/publish-test.sh
+      - run: shellcheck -x -P bin bin/*.sh sync.sh tests/*.sh

@@ -1,0 +1,67 @@
+name: queue
+
+# Start a check for each new package and drop the results of those that left.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: queue
+
+jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: compare the queues with the results
+        id: compare
+        run: |
+          bin/queues.py > "$RUNNER_TEMP/todo.tsv" || echo "unread=true" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/todo.tsv"
+
+      - name: start the checks
+        run: |
+          gh run list --workflow check.yml --limit 500 --json displayTitle,status \
+            --jq '.[] | [.status, .displayTitle] | @tsv' > "$RUNNER_TEMP/runs.tsv"
+          while IFS=$'\t' read -r what queue file submitted; do
+            [ "$what" = check ] || continue
+            title="$queue $file $submitted"
+            tried=$(awk -F'\t' -v t="$title" '$2 == t' "$RUNNER_TEMP/runs.tsv" | wc -l)
+            going=$(awk -F'\t' -v t="$title" '$2 == t && $1 != "completed"' "$RUNNER_TEMP/runs.tsv" | wc -l)
+            if [ "$going" -gt 0 ]; then
+              echo "$title is being checked"
+              continue
+            fi
+            echo "$title, attempt $((tried + 1))"
+            gh workflow run check.yml -f queue="$queue" -f file="$file" \
+              -f submitted="$submitted" -f attempt="$((tried + 1))"
+          done < "$RUNNER_TEMP/todo.tsv"
+
+      - name: drop the results of packages that have left
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          drop() {
+            git fetch --quiet origin main && git reset --quiet --hard origin/main || return 1
+            while IFS=$'\t' read -r what queue dir _; do
+              [ "$what" = remove ] || continue
+              git rm -r --quiet --ignore-unmatch -- ".incoming/$queue/$dir"
+            done < "$RUNNER_TEMP/todo.tsv"
+            git diff --cached --quiet && return 0
+            git commit --quiet -m "drop results of packages that left the queues" &&
+              git push --quiet origin HEAD:main
+          }
+          . bin/common.sh
+          retry drop
+
+      - name: a queue could not be read
+        if: steps.compare.outputs.unread == 'true'
+        run: exit 1
