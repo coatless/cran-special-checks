@@ -1,0 +1,244 @@
+* using log directory ‘/build/CRAN/fastText.Rcheck’
+* using R Under development (unstable) (2026-12-24 r91153)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    gcc (Debian 16.2.0-9) 16.2.0
+    GNU Fortran (Debian 16.2.0-9) 16.2.0
+* running under: Debian GNU/Linux forky/sid
+* using session charset: UTF-8
+* current time: 2026-12-25 05:33:56 UTC
+* using option ‘--use-valgrind’
+* checking for file ‘fastText/DESCRIPTION’ ... OK
+* checking extension type ... Package
+* this is package ‘fastText’ version ‘1.0.9’
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking serialization versions ... OK
+* checking whether package ‘fastText’ can be installed ... [26s/26s] OK
+* used C++ compiler: ‘g++ (Debian 16.2.0-9) 16.2.0’
+* checking package directory ... OK
+* checking for future file timestamps ... OK
+* checking ‘build’ directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... [1s/1s] OK
+* checking whether the package can be loaded with stated dependencies ... [1s/1s] OK
+* checking whether the package can be unloaded cleanly ... [1s/1s] OK
+* checking whether the namespace can be loaded with stated dependencies ... [1s/1s] OK
+* checking whether the namespace can be unloaded cleanly ... [1s/1s] OK
+* checking loading without being on the library search path ... [1s/1s] OK
+* checking use of S3 registration ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... [4s/4s] OK
+* checking Rd files ... [0s/0s] OK
+* checking Rd metadata ... OK
+* checking Rd line widths ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking line endings in C/C++/Fortran sources/headers ... OK
+* checking line endings in Makefiles ... OK
+* checking compilation flags in Makevars ... OK
+* checking for GNU extensions in Makefiles ... OK
+* checking for portable use of $(BLAS_LIBS) and $(LAPACK_LIBS) ... OK
+* checking use of PKG_*FLAGS in Makefiles ... OK
+* checking use of SHLIB_OPENMP_*FLAGS in Makefiles ... OK
+* checking pragmas in C/C++ headers and code ... OK
+* checking compilation flags used ... OK
+* checking compiled code ... OK
+* checking installed files from ‘inst/doc’ ... OK
+* checking files in ‘vignettes’ ... OK
+* checking examples ... [32s/32s] OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ... [254s/260s] ERROR
+  Running ‘testthat.R’ [254s/260s]
+Running the tests in ‘tests/testthat.R’ failed.
+Complete output:
+  > library(testthat)
+  > library(fastText)
+  > 
+  > test_check("fastText")
+  N	11
+  P@1	0.000
+  R@1	0.000
+  N	11
+  P@1	0.000
+  R@1	0.000
+  
+  Read 0M words
+  Number of words:  308
+  Number of labels: 86
+  
+  Progress: 100.0% words/sec/thread:  118099 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
+  ==1847== Conditional jump or move depends on uninitialised value(s)
+  ==1847==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
+  ==1847==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1847==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
+  ==1847==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
+  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1847== 
+  ==1847== Conditional jump or move depends on uninitialised value(s)
+  ==1847==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
+  ==1847==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1847==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
+  ==1847==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
+  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1847== 
+  ==1847== Conditional jump or move depends on uninitialised value(s)
+  ==1847==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1847==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
+  ==1847==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
+  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1847==    by 0x49F4236: do_begin (eval.c:2999)
+  ==1847== 
+  ==1847== Conditional jump or move depends on uninitialised value(s)
+  ==1847==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1847==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
+  ==1847==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
+  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1847==    by 0x49F0F36: forcePromise.part.0 (eval.c:976)
+  ==1847== 
+  Saving _problems/test-F6-61.R
+  
+  Read 0M words
+  Number of words:  8
+  Number of labels: 0
+  
+  Progress: 100.0% words/sec/thread:     896 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:     896 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
+  
+  Read 0M words
+  Number of words:  8
+  Number of labels: 0
+  
+  Progress: 100.0% words/sec/thread:     919 lr:  0.000000 loss:  4.086728 ETA:   0h 0m
+  
+  Read 0M words
+  Number of words:  308
+  Number of labels: 86
+  
+  Progress: 100.0% words/sec/thread:   30693 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:   30588 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
+  N	11
+  P@5	0.018
+  R@5	0.071
+  
+  Read 0M words
+  Number of words:  8
+  Number of labels: 0
+  
+  Progress: 100.0% words/sec/thread:     943 lr:  0.000000 loss:  4.077515 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:     943 lr:  0.000000 loss:  4.077515 ETA:   0h 0m
+  Loading model /build/CRAN/fastText.Rcheck/tests/testthat/save_model_vecs/word_vectors.bin
+  The 'fasttext' algorithm starts ...
+  Conversion of the predicted labels and probabilities for k = 1 ... 
+  The predicted labels will be loaded from the temporary file ...
+  Elapsed time: 0 hours and 0 minutes and 0 seconds. 
+  The 'fasttext' algorithm starts ...
+  Conversion of the predicted labels and probabilities for k = 1 ... 
+  The predicted labels will be loaded from the temporary file ...
+  Elapsed time: 0 hours and 0 minutes and 0 seconds. 
+  The 'fasttext' algorithm starts ...
+  Conversion of the predicted labels and probabilities for k = 1 ... 
+  The predicted labels will be loaded from the temporary file ...
+  Elapsed time: 0 hours and 0 minutes and 0 seconds. 
+  The 'fasttext' algorithm starts ...
+  Conversion of the predicted labels and probabilities for k = 1 ... 
+  The predicted labels will be loaded from the temporary file ...
+  Elapsed time: 0 hours and 0 minutes and 0 seconds. 
+  [ FAIL 1 | WARN 0 | SKIP 2 | PASS 764 ]
+  
+  ══ Skipped tests (2) ═══════════════════════════════════════════════════════════
+  • On CRAN (2): 'test-F1.R:162:3', 'test-F3-interrupt-condition.R:62:3'
+  
+  ══ Failed tests ════════════════════════════════════════════════════════════════
+  ── Failure ('test-F6.R:61:3'): every progress value has one decimal and lies in [0, 100.x] ──
+  Expected `any(p < 10)` to be TRUE.
+  Differences:
+  `actual`:   FALSE
+  `expected`: TRUE 
+  
+  
+  [ FAIL 1 | WARN 0 | SKIP 2 | PASS 764 ]
+  Error:
+  ! Test failures.
+  Execution halted
+  ==1847== 
+  ==1847== HEAP SUMMARY:
+  ==1847==     in use at exit: 185,329,788 bytes in 39,105 blocks
+  ==1847==   total heap usage: 6,793,457 allocs, 6,754,352 frees, 28,043,758,003 bytes allocated
+  ==1847== 
+  ==1847== LEAK SUMMARY:
+  ==1847==    definitely lost: 0 bytes in 0 blocks
+  ==1847==    indirectly lost: 0 bytes in 0 blocks
+  ==1847==      possibly lost: 0 bytes in 0 blocks
+  ==1847==    still reachable: 185,329,788 bytes in 39,105 blocks
+  ==1847==         suppressed: 0 bytes in 0 blocks
+  ==1847== Rerun with --leak-check=full to see details of leaked memory
+  ==1847== 
+  ==1847== Use --track-origins=yes to see where uninitialised values come from
+  ==1847== For lists of detected and suppressed errors, rerun with: -s
+  ==1847== ERROR SUMMARY: 15 errors from 4 contexts (suppressed: 0 from 0)
+* checking for unstated dependencies in vignettes ... OK
+* checking package vignettes ... OK
+* checking re-building of vignette outputs ... [12s/12s] OK
+* checking PDF version of manual ... [2s/2s] OK
+* checking HTML version of manual ... [0s/0s] OK
+* checking for non-standard things in the check directory ... OK
+* checking for detritus in the temp directory ... OK
+* DONE
+Status: 1 ERROR

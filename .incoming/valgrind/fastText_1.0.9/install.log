@@ -1,0 +1,148 @@
+* installing *source* package ‘fastText’ ...
+** this is package ‘fastText’ version ‘1.0.9’
+** package ‘fastText’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C++ compiler: ‘g++ (Debian 16.2.0-9) 16.2.0’
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c args.cc -o args.o
+args.cc: In member function ‘void fasttext::Args::parseArgs(const std::vector<std::__cxx11::basic_string<char> >&)’:
+args.cc:96:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::__cxx11::basic_string<char> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   96 |   for (int ai = 2; ai < args.size(); ai += 2) {
+      |                    ~~~^~~~~~~~~~~~~
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c dictionary.cc -o dictionary.o
+dictionary.cc: In member function ‘void fasttext::Dictionary::computeSubwords(const std::string&, std::vector<int>&, std::vector<std::__cxx11::basic_string<char> >*) const’:
+dictionary.cc:184:52: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  184 |     for (size_t j = i, n = 1; j < word.size() && n <= args_->maxn; n++) {
+      |                                                  ~~^~~~~~~~~~~~~~
+dictionary.cc:189:13: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  189 |       if (n >= args_->minn && !(n == 1 && (i == 0 || j == word.size()))) {
+      |           ~~^~~~~~~~~~~~~~
+dictionary.cc: In member function ‘void fasttext::Dictionary::initNgrams()’:
+dictionary.cc:201:24: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  201 |   for (size_t i = 0; i < size_; i++) {
+      |                      ~~^~~~~~~
+dictionary.cc: In member function ‘void fasttext::Dictionary::initTableDiscard()’:
+dictionary.cc:299:24: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  299 |   for (size_t i = 0; i < size_; i++) {
+      |                      ~~^~~~~~~
+dictionary.cc: In member function ‘void fasttext::Dictionary::addWordNgrams(std::vector<int>&, const std::vector<int>&, int32_t) const’:
+dictionary.cc:319:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  319 |   for (int32_t i = 0; i < hashes.size(); i++) {
+      |                       ~~^~~~~~~~~~~~~~~
+dictionary.cc:321:31: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  321 |     for (int32_t j = i + 1; j < hashes.size() && j < i + n; j++) {
+      |                             ~~^~~~~~~~~~~~~~~
+dictionary.cc: In member function ‘void fasttext::Dictionary::prune(std::vector<int>&)’:
+dictionary.cc:531:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<fasttext::entry>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  531 |   for (int32_t i = 0; i < words_.size(); i++) {
+      |                       ~~^~~~~~~~~~~~~~~
+dictionary.cc:533:12: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  533 |         (j < words.size() && words[j] == i)) {
+      |          ~~^~~~~~~~~~~~~~
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c fasttext.cc -o fasttext.o
+fasttext.cc: In member function ‘void fasttext::FastText::getWordVector(fasttext::Vector&, const std::string&) const’:
+fasttext.cc:73:21: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   73 |   for (int i = 0; i < ngrams.size(); i++) {
+      |                   ~~^~~~~~~~~~~~~~~
+fasttext.cc: In lambda function:
+fasttext.cc:310:18: warning: comparison of integer expressions of different signedness: ‘const int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  310 |     return eosid == i1 || (eosid != i2 && norms[i1] > norms[i2]);
+      |            ~~~~~~^~~~~
+fasttext.cc:310:34: warning: comparison of integer expressions of different signedness: ‘const int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  310 |     return eosid == i1 || (eosid != i2 && norms[i1] > norms[i2]);
+      |                            ~~~~~~^~~~~
+fasttext.cc: In member function ‘void fasttext::FastText::quantize(const fasttext::Args&)’:
+fasttext.cc:325:40: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+  325 |   if (qargs.cutoff > 0 && qargs.cutoff < input_->size(0)) {
+      |                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+fasttext.cc:330:24: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  330 |     for (auto i = 0; i < idx.size(); i++) {
+      |                      ~~^~~~~~~~~~~~
+fasttext.cc: In member function ‘void fasttext::FastText::cbow(fasttext::Model&, fasttext::real, const std::vector<int>&)’:
+fasttext.cc:382:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  382 |   for (int32_t w = 0; w < line.size(); w++) {
+      |                       ~~^~~~~~~~~~~~~
+fasttext.cc:386:41: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  386 |       if (c != 0 && w + c >= 0 && w + c < line.size()) {
+      |                                   ~~~~~~^~~~~~~~~~~~~
+fasttext.cc: In member function ‘void fasttext::FastText::skipgram(fasttext::Model&, fasttext::real, const std::vector<int>&)’:
+fasttext.cc:400:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  400 |   for (int32_t w = 0; w < line.size(); w++) {
+      |                       ~~^~~~~~~~~~~~~
+fasttext.cc:404:41: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  404 |       if (c != 0 && w + c >= 0 && w + c < line.size()) {
+      |                                   ~~~~~~^~~~~~~~~~~~~
+fasttext.cc: In member function ‘void fasttext::FastText::getSentenceVector(std::istream&, fasttext::Vector&)’:
+fasttext.cc:479:27: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  479 |     for (int32_t i = 0; i < line.size(); i++) {
+      |                         ~~^~~~~~~~~~~~~
+fasttext.cc: In member function ‘std::vector<std::pair<std::__cxx11::basic_string<char>, fasttext::Vector> > fasttext::FastText::getNgramVectors(const std::string&) const’:
+fasttext.cc:514:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  514 |   for (int32_t i = 0; i < ngrams.size(); i++) {
+      |                       ~~^~~~~~~~~~~~~~~
+fasttext.cc: In member function ‘std::vector<std::pair<float, std::__cxx11::basic_string<char> > > fasttext::FastText::getNN(const fasttext::Matrix&, const fasttext::Vector&, int32_t, const std::set<std::__cxx11::basic_string<char> >&)’:
+fasttext.cc:589:23: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, std::__cxx11::basic_string<char> > >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  589 |       if (heap.size() == k && similarity < heap.front().first) {
+      |           ~~~~~~~~~~~~^~~~
+fasttext.cc:594:23: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, std::__cxx11::basic_string<char> > >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  594 |       if (heap.size() > k) {
+      |           ~~~~~~~~~~~~^~~
+fasttext.cc: In member function ‘void fasttext::FastText::loadVectors(const std::string&)’:
+fasttext.cc:709:24: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+  709 |   for (size_t i = 0; i < n; i++) {
+      |                      ~~^~~
+fasttext.cc:714:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+  714 |     for (size_t j = 0; j < dim; j++) {
+      |                        ~~^~~~~
+fasttext.cc:726:24: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+  726 |   for (size_t i = 0; i < n; i++) {
+      |                      ~~^~~
+fasttext.cc:731:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+  731 |     for (size_t j = 0; j < dim; j++) {
+      |                        ~~^~~~~
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c main.cc -o main.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c matrix.cc -o matrix.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c meter.cc -o meter.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c model.cc -o model.o
+model.cc: In member function ‘fasttext::real fasttext::Model::hierarchicalSoftmax(int32_t, fasttext::real)’:
+model.cc:87:25: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   87 |   for (int32_t i = 0; i < pathToRoot.size(); i++) {
+      |                       ~~^~~~~~~~~~~~~~~~~~~
+model.cc: In member function ‘void fasttext::Model::findKBest(int32_t, fasttext::real, std::vector<std::pair<float, int> >&, fasttext::Vector&, fasttext::Vector&) const’:
+model.cc:221:21: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, int> >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  221 |     if (heap.size() == k && std_log(output[i]) < heap.front().first) {
+      |         ~~~~~~~~~~~~^~~~
+model.cc:226:21: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, int> >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  226 |     if (heap.size() > k) {
+      |         ~~~~~~~~~~~~^~~
+model.cc: In member function ‘void fasttext::Model::dfs(int32_t, fasttext::real, int32_t, fasttext::real, std::vector<std::pair<float, int> >&, fasttext::Vector&) const’:
+model.cc:243:19: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, int> >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  243 |   if (heap.size() == k && score < heap.front().first) {
+      |       ~~~~~~~~~~~~^~~~
+model.cc:250:21: warning: comparison of integer expressions of different signedness: ‘std::vector<std::pair<float, int> >::size_type’ {aka ‘long unsigned int’} and ‘int32_t’ {aka ‘int’} [-Wsign-compare]
+  250 |     if (heap.size() > k) {
+      |         ~~~~~~~~~~~~^~~
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c productquantizer.cc -o productquantizer.o
+productquantizer.cc: In member function ‘void fasttext::ProductQuantizer::load(std::istream&)’:
+productquantizer.cc:249:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<float>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  249 |   for (auto i = 0; i < centroids_.size(); i++) {
+      |                    ~~^~~~~~~~~~~~~~~~~~~
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c qmatrix.cc -o qmatrix.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c utils.cc -o utils.o
+g++ -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3  -I../inst/include -I. -DNDEBUG -fpic  -g -O2 -Wall -pedantic   -c vector.cc -o vector.o
+g++ -std=gnu++20 -shared -L/build/lib -Wl,-O1 -o fastText.so RcppExports.o args.o dictionary.o fasttext.o main.o matrix.o meter.o model.o productquantizer.o qmatrix.o utils.o vector.o -L/build/lib -lRlapack -L/build/lib -lRblas -lgfortran -lm -latomic_asneeded -lquadmath -L/build/lib -lR
+installing to /build/CRAN/fastText.Rcheck/00LOCK-fastText/00new/fastText/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (fastText)
