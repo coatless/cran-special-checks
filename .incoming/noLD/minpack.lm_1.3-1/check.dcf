@@ -1,0 +1,9 @@
+Package: minpack.lm
+Version: 1.3-1
+Queue: noLD
+Submitted: trial
+Status: OK
+R: r91153
+Container: ghcr.io/coatless/docker-r-check@sha256:6556d9a2c653b423ae094029ea5af286f456344f3be92aac8513daedc03dcf50
+Minutes: 0
+Run: https://github.com/coatless/cran-special-checks/actions/runs/51732130773
