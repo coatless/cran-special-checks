@@ -1,0 +1,90 @@
+* using log directory ‘/build/CRAN/centralplaces.Rcheck’
+* using R Under development (unstable) (2026-12-24 r91153)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    gcc (Debian 16.2.0-9) 16.2.0
+    GNU Fortran (Debian 16.2.0-9) 16.2.0
+* running under: Debian GNU/Linux forky/sid
+* using session charset: UTF-8
+* current time: 2026-12-25 05:33:59 UTC
+* checking for file ‘centralplaces/DESCRIPTION’ ... OK
+* checking extension type ... Package
+* this is package ‘centralplaces’ version ‘0.1.0’
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking serialization versions ... OK
+* checking whether package ‘centralplaces’ can be installed ... [2s/2s] OK
+* checking package directory ... OK
+* checking for future file timestamps ... OK
+* checking ‘build’ directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... [0s/0s] OK
+* checking whether the package can be loaded with stated dependencies ... [0s/0s] OK
+* checking whether the package can be unloaded cleanly ... [0s/0s] OK
+* checking whether the namespace can be loaded with stated dependencies ... [0s/0s] OK
+* checking whether the namespace can be unloaded cleanly ... [0s/0s] OK
+* checking loading without being on the library search path ... [0s/0s] OK
+* checking use of S3 registration ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... [5s/5s] OK
+* checking Rd files ... [0s/0s] OK
+* checking Rd metadata ... OK
+* checking Rd line widths ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking installed files from ‘inst/doc’ ... OK
+* checking files in ‘vignettes’ ... OK
+* checking examples ... [4s/4s] OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ... [11s/11s] ERROR
+  Running ‘testthat.R’ [11s/11s]
+Running the tests in ‘tests/testthat.R’ failed.
+Complete output:
+  > library(testthat)
+  > library(centralplaces)
+  > 
+  > test_check("centralplaces")
+  Saving _problems/test-interaction-220.R
+  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 859 ]
+  
+  ══ Failed tests ════════════════════════════════════════════════════════════════
+  ── Failure ('test-interaction.R:220:5'): the matrix form of the production-constrained fit equals the pair-vector form ──
+  Expected `fit$coefficients$estimate` to equal `ref$theta`.
+  Differences:
+    `actual`: 1.2016489376501 1.9970101246483
+  `expected`: 1.2016489376450 1.9970101246430
+  
+  
+  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 859 ]
+  Error:
+  ! Test failures.
+  Execution halted
+* checking for unstated dependencies in vignettes ... OK
+* checking package vignettes ... OK
+* checking re-building of vignette outputs ... [2s/3s] OK
+* checking PDF version of manual ... [2s/3s] OK
+* checking HTML version of manual ... [1s/1s] OK
+* checking for non-standard things in the check directory ... OK
+* checking for detritus in the temp directory ... OK
+* DONE
+Status: 1 ERROR
