@@ -6,7 +6,7 @@
     GNU Fortran (Debian 16.2.0-9) 16.2.0
 * running under: Debian GNU/Linux forky/sid
 * using session charset: UTF-8
-* current time: 2026-12-25 05:32:27 UTC
+* current time: 2026-12-25 05:46:54 UTC
 * checking for file ‘rkriging/DESCRIPTION’ ... OK
 * checking extension type ... Package
 * this is package ‘rkriging’ version ‘1.1.0’
@@ -20,7 +20,7 @@
 * checking for portable file names ... OK
 * checking for sufficient/correct file permissions ... OK
 * checking serialization versions ... OK
-* checking whether package ‘rkriging’ can be installed ... [215s/216s] OK
+* checking whether package ‘rkriging’ can be installed ... [210s/211s] OK
 * used C++ compiler: ‘g++ (Debian 16.2.0-9) 16.2.0’
 * checking package directory ... OK
 * checking for future file timestamps ... OK
@@ -69,3 +69,6 @@
 * checking for detritus in the temp directory ... OK
 * DONE
 Status: OK
+
+** A sanitizer or valgrind reported errors in these files, which are next to this log. The first line of each: **
+rkriging-Ex.Rout: /build/CRAN/Library/RcppEigen/include/Eigen/src/Cholesky/LLT.h:70:7: runtime error: load of value 3214831236, which is not a valid value for type 'ComputationInfo'
