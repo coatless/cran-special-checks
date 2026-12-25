@@ -6,7 +6,7 @@
     Debian flang version 23.1.9 (++20261222103720+e3402e4cd501-1~exp1~20261222103851.115)
 * running under: Debian GNU/Linux forky/sid
 * using session charset: UTF-8
-* current time: 2026-12-25 05:34:14 UTC
+* current time: 2026-12-25 05:49:01 UTC
 * checking for file ‘UniversalShrink/DESCRIPTION’ ... OK
 * this is package ‘UniversalShrink’ version ‘0.1.1’
 * package encoding: UTF-8
@@ -19,7 +19,7 @@
 * checking for portable file names ... OK
 * checking for sufficient/correct file permissions ... OK
 * checking serialization versions ... OK
-* checking whether package ‘UniversalShrink’ can be installed ... [14s/14s] OK
+* checking whether package ‘UniversalShrink’ can be installed ... [18s/18s] OK
 * used C++ compiler: ‘Debian clang version 23.1.9 (++20261222103720+e3402e4cd501-1~exp1~20261222103851.115)’
 * checking package directory ... OK
 * checking for future file timestamps ... OK
@@ -31,18 +31,18 @@
 * checking package subdirectories ... OK
 * checking code files for non-ASCII characters ... OK
 * checking R files for syntax errors ... OK
-* checking whether the package can be loaded ... [0s/0s] OK
-* checking whether the package can be loaded with stated dependencies ... [0s/0s] OK
-* checking whether the package can be unloaded cleanly ... [0s/0s] OK
-* checking whether the namespace can be loaded with stated dependencies ... [0s/0s] OK
-* checking whether the namespace can be unloaded cleanly ... [0s/0s] OK
-* checking loading without being on the library search path ... [0s/0s] OK
+* checking whether the package can be loaded ... [1s/1s] OK
+* checking whether the package can be loaded with stated dependencies ... [1s/1s] OK
+* checking whether the package can be unloaded cleanly ... [1s/1s] OK
+* checking whether the namespace can be loaded with stated dependencies ... [1s/1s] OK
+* checking whether the namespace can be unloaded cleanly ... [1s/1s] OK
+* checking loading without being on the library search path ... [1s/1s] OK
 * checking use of S3 registration ... OK
 * checking dependencies in R code ... OK
 * checking S3 generic/method consistency ... OK
 * checking replacement functions ... OK
 * checking foreign function calls ... OK
-* checking R code for possible problems ... [24s/24s] OK
+* checking R code for possible problems ... [30s/30s] OK
 * checking Rd files ... [1s/1s] OK
 * checking Rd metadata ... OK
 * checking Rd line widths ... OK
@@ -58,16 +58,21 @@
 * checking compiled code ... OK
 * checking installed files from ‘inst/doc’ ... OK
 * checking files in ‘vignettes’ ... OK
-* checking examples ... [10s/10s] OK
+* checking examples ... [12s/12s] OK
 * checking for unstated dependencies in ‘tests’ ... OK
-* checking tests ... [82s/82s] OK
-  Running ‘testthat.R’ [82s/82s]
+* checking tests ... [105s/106s] OK
+  Running ‘testthat.R’ [105s/105s]
 * checking for unstated dependencies in vignettes ... OK
 * checking package vignettes ... OK
-* checking re-building of vignette outputs ... [5s/6s] OK
-* checking PDF version of manual ... [4s/4s] OK
-* checking HTML version of manual ... [3s/4s] OK
+* checking re-building of vignette outputs ... [6s/7s] OK
+* checking PDF version of manual ... [5s/5s] OK
+* checking HTML version of manual ... [4s/4s] OK
 * checking for non-standard things in the check directory ... OK
 * checking for detritus in the temp directory ... OK
 * DONE
 Status: OK
+
+** A sanitizer or valgrind reported errors in these files, which are next to this log. The first line of each: **
+UniversalShrink-Ex.Rout: bell_polynomials.cpp:12:29: runtime error: signed integer overflow: 4472995859186094240 + 5516694892996182896 cannot be represented in type 'long long'
+build_vignettes.log: bell_polynomials.cpp:12:29: runtime error: signed integer overflow: 4472995859186094240 + 5516694892996182896 cannot be represented in type 'long long'
+tests/testthat.Rout: bell_polynomials.cpp:12:29: runtime error: signed integer overflow: 4472995859186094240 + 5516694892996182896 cannot be represented in type 'long long'

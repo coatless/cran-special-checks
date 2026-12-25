@@ -1,0 +1,1951 @@
+
+R Under development (unstable) (2026-12-24 r91153) -- "Unsuffered Consequences"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> pkgname <- "UniversalShrink"
+> source(file.path(R.home("share"), "R", "examples-header.R"))
+> options(warn = 1)
+> base::assign(".ExTimings", "UniversalShrink-Ex.timings", pos = 'CheckExEnv')
+> base::cat("name\tuser\tsystem\telapsed\n", file=base::get(".ExTimings", pos = 'CheckExEnv'))
+> base::assign(".format_ptime",
++ function(x) {
++   if(!is.na(x[4L])) x[1L] <- x[1L] + x[4L]
++   if(!is.na(x[5L])) x[2L] <- x[2L] + x[5L]
++   options(OutDec = '.')
++   format(x[1L:3L], digits = 7L)
++ },
++ pos = 'CheckExEnv')
+> 
+> ### * </HEADER>
+> library('UniversalShrink')
+> 
+> base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
+> cleanEx()
+> nameEx("GMV_Moore_Penrose")
+> ### * GMV_Moore_Penrose
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: GMV_Moore_Penrose
+> ### Title: Optimal portfolio weights based on a plug-in of the
+> ###   Moore-Penrose inverse of the sample covariance matrix
+> ### Aliases: GMV_Moore_Penrose
+> 
+> ### ** Examples
+> 
+> Sigma = diag(1:5)
+> 
+> X <- MASS::mvrnorm(n = 100, mu = rep(0,5), Sigma = Sigma)
+> weights100 = GMV_Moore_Penrose(X)
+> 
+> X <- MASS::mvrnorm(n = 3, mu = rep(0,5), Sigma = Sigma)
+> weights3 = GMV_Moore_Penrose(X)
+> 
+> LossOutOfSampleVariance(weights100, Sigma)
+[1] 0.05888788
+attr(,"V_portfolio")
+          [,1]
+[1,] 0.4637465
+attr(,"V_GMV")
+          [,1]
+[1,] 0.4379562
+> LossOutOfSampleVariance(weights3, Sigma)
+[1] 10.26324
+attr(,"V_portfolio")
+         [,1]
+[1,] 4.932808
+attr(,"V_GMV")
+          [,1]
+[1,] 0.4379562
+> 
+> trueWeights = rowSums(solve(Sigma)) / sum(solve(Sigma))
+> 
+> LossFrobenius2(weights100, trueWeights, normalized = FALSE)
+[1] 0.01699172
+> LossFrobenius2(weights3, trueWeights, normalized = FALSE)
+[1] 1.5934
+> 
+> # In short:
+> Losses(weights3, Sigma)
+Estimation of portfolio weights, method = Plug-in of Moore-Penrose (centered)
+n = 3, p = 5, c_n = 2.5
+
+Losses:
+                        Normalized Unnormalized
+LossOutOfSampleVariance 10.2632444     4.494852
+Frobenius2               0.3186801     1.593400
+> Losses(weights100, Sigma)
+Estimation of portfolio weights, method = Plug-in of Moore-Penrose (centered)
+n = 100, p = 5, c_n = 0.05050505
+
+Losses:
+                         Normalized Unnormalized
+LossOutOfSampleVariance 0.058887881   0.02579031
+Frobenius2              0.003398345   0.01699172
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("GMV_Moore_Penrose", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("GMV_Moore_Penrose_shrinkage")
+> ### * GMV_Moore_Penrose_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: GMV_Moore_Penrose_shrinkage
+> ### Title: First-order shrinkage of the Moore-Penrose GMV portfolio towards
+> ###   a general target portfolio b
+> ### Aliases: GMV_Moore_Penrose_shrinkage
+> 
+> ### ** Examples
+> 
+> set.seed(1)
+> n = 50
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> # Compute GMV portfolio based on the Moore-Penrose inverse (no shrinkage)
+> GMV_MP = GMV_Moore_Penrose(X)
+> 
+> Losses(GMV_MP, Sigma)
+Estimation of portfolio weights, method = Plug-in of Moore-Penrose (centered)
+n = 50, p = 100, c_n = 2.040816
+
+Losses:
+                         Normalized Unnormalized
+LossOutOfSampleVariance 8.144244326   0.02041962
+Frobenius2              0.000610254   0.06102540
+> 
+> # Compute GMV portfolio based on the Moore-Penrose inverse with shrinkage
+> # towards the equally weighted portfolio
+> GMV_MP_shrink_eq = GMV_Moore_Penrose_shrinkage(X)
+> 
+> Losses(GMV_MP_shrink_eq, Sigma)
+Estimation of portfolio weights, method = Moore-Penrose shrinkage (centered)
+n = 50, p = 100, c_n = 2.040816
+
+Losses:
+                          Normalized Unnormalized
+LossOutOfSampleVariance 0.8759660501  0.002196262
+Frobenius2              0.0001469552  0.014695523
+> coef(GMV_MP_shrink_eq)
+       alpha 
+-0.006886365 
+> 
+> # Compute GMV portfolio based on the Moore-Penrose inverse with shrinkage
+> # towards the true GMV portfolio
+> GMV_true = GMV_PlugIn(solve(Sigma))
+> 
+> GMV_MP_shrink_oracle = GMV_Moore_Penrose_shrinkage(X, b = GMV_true)
+> 
+> Losses(GMV_MP_shrink_oracle, Sigma)
+Estimation of portfolio weights, method = Moore-Penrose shrinkage (centered)
+n = 50, p = 100, c_n = 2.040816
+
+Losses:
+                          Normalized Unnormalized
+LossOutOfSampleVariance 1.136051e-03 2.848358e-06
+Frobenius2              8.512507e-08 8.512507e-06
+> coef(GMV_MP_shrink_oracle)
+      alpha 
+-0.01181064 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("GMV_Moore_Penrose_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("GMV_PlugIn")
+> ### * GMV_PlugIn
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: GMV_PlugIn
+> ### Title: Compute the optimal portfolio weights given an (estimated)
+> ###   precision matrix
+> ### Aliases: GMV_PlugIn
+> 
+> ### ** Examples
+> 
+> # This is used in the definition of GMV_Moore_Penrose
+> Sigma = diag(1:5)
+> 
+> X <- MASS::mvrnorm(n = 3, mu = rep(0,5), Sigma = Sigma)
+> iS_MP = Moore_Penrose(X = X, centeredCov = TRUE)
+> GMV_MP = GMV_PlugIn(iS_MP)
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("GMV_PlugIn", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("GMV_ridge_shrinkage")
+> ### * GMV_ridge_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: GMV_ridge_shrinkage
+> ### Title: First-order shrinkage of the Ridge portfolio towards a general
+> ###   target portfolio b
+> ### Aliases: GMV_ridge_shrinkage
+> 
+> ### ** Examples
+> 
+> set.seed(1)
+> n = 50
+> p = 5 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> # Compute GMV portfolio based on the Moore-Penrose inverse (no shrinkage)
+> GMV_MP = GMV_Moore_Penrose(X)
+> 
+> Loss_GMV_MP = LossOutOfSampleVariance(
++   portfolioWeights = GMV_MP, Sigma = Sigma)
+> 
+> # Compute GMV portfolio based on the Moore-Penrose inverse with shrinkage
+> # towards the equally weighted portfolio
+> GMV_MP_shrink_eq = GMV_Moore_Penrose_shrinkage(X)
+> 
+> Loss_GMV_MP_shrink_eq = LossOutOfSampleVariance(
++   portfolioWeights = GMV_MP_shrink_eq, Sigma = Sigma)
+> 
+> 
+> # Compute GMV portfolio based on the Ridge with shrinkage towards the equally
+> # weighted portfolio
+> GMV_ridge_shrink_eq = GMV_ridge_shrinkage(X)
+Warning in alpha_opt * ridge_portfolio :
+  Recycling array of length 1 in array-vector arithmetic is deprecated.
+  Use c() or as.vector() instead.
+Warning in (1 - alpha_opt) * b :
+  Recycling array of length 1 in array-vector arithmetic is deprecated.
+  Use c() or as.vector() instead.
+> 
+> Loss_GMV_ridge_shrink_eq = LossOutOfSampleVariance(
++   portfolioWeights = GMV_ridge_shrink_eq, Sigma = Sigma)
+> 
+> cat("Loss of GMV_MP = ", Loss_GMV_MP, "\n")
+Loss of GMV_MP =  11.51002 
+> cat("Loss of GMV_MP_shrink = ", Loss_GMV_MP_shrink_eq, "\n")
+Loss of GMV_MP_shrink =  1.03591 
+> cat("Loss of GMV_ridge_shrink = ", Loss_GMV_ridge_shrink_eq, "\n")
+Loss of GMV_ridge_shrink =  1.036737 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("GMV_ridge_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("LossOutOfSampleVariance")
+> ### * LossOutOfSampleVariance
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: LossOutOfSampleVariance
+> ### Title: Relative out-of-sample loss of a portfolio and Frobenius loss
+> ### Aliases: LossOutOfSampleVariance LossFrobenius2.PortfolioWeights
+> ###   LossFrobenius2.numeric
+> 
+> ### ** Examples
+> 
+> Sigma = diag(1:5)
+> 
+> X <- MASS::mvrnorm(n = 100, mu = rep(0,5), Sigma = Sigma)
+> weights100 = GMV_Moore_Penrose(X)
+> 
+> X <- MASS::mvrnorm(n = 3, mu = rep(0,5), Sigma = Sigma)
+> weights3 = GMV_Moore_Penrose(X)
+> 
+> LossOutOfSampleVariance(weights100, Sigma)
+[1] 0.05888788
+attr(,"V_portfolio")
+          [,1]
+[1,] 0.4637465
+attr(,"V_GMV")
+          [,1]
+[1,] 0.4379562
+> LossOutOfSampleVariance(weights3, Sigma)
+[1] 10.26324
+attr(,"V_portfolio")
+         [,1]
+[1,] 4.932808
+attr(,"V_GMV")
+          [,1]
+[1,] 0.4379562
+> 
+> trueWeights = rowSums(solve(Sigma)) / sum(solve(Sigma))
+> 
+> LossFrobenius2(weights100, trueWeights, normalized = FALSE)
+[1] 0.01699172
+> LossFrobenius2(weights3, trueWeights, normalized = FALSE)
+[1] 1.5934
+> LossFrobenius2(weights100, weights3, normalized = FALSE)
+[1] 1.426689
+> 
+> 
+> Losses(weights3, Sigma)
+Estimation of portfolio weights, method = Plug-in of Moore-Penrose (centered)
+n = 3, p = 5, c_n = 2.5
+
+Losses:
+                        Normalized Unnormalized
+LossOutOfSampleVariance 10.2632444     4.494852
+Frobenius2               0.3186801     1.593400
+> Losses(weights100, Sigma)
+Estimation of portfolio weights, method = Plug-in of Moore-Penrose (centered)
+n = 100, p = 5, c_n = 0.05050505
+
+Losses:
+                         Normalized Unnormalized
+LossOutOfSampleVariance 0.058887881   0.02579031
+Frobenius2              0.003398345   0.01699172
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("LossOutOfSampleVariance", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("Losses")
+> ### * Losses
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: Losses
+> ### Title: All quadratic losses
+> ### Aliases: Losses Losses.PrecisionMatrix Losses.CovarianceMatrix
+> ###   Losses.matrix Losses.PortfolioWeights print.AllLosses
+> ###   as.double.AllLosses as.data.frame.AllLosses as.matrix.AllLosses
+> 
+> ### ** Examples
+> 
+> 
+> n = 100
+> p = 200
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> 
+> precision_MP = Moore_Penrose(X)
+> Losses(precision_MP, Sigma = Sigma)
+Estimation of the precision matrix, method = Moore-Penrose (centered)
+n = 100, p = 200, c_n = 2.020202
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2            55.280848   11056.1696
+InverseFrobenius2      1.544344     308.8688
+EuclideanEigenvalues  28.146040    5629.2080
+> 
+> precision_MP_shrink = Moore_Penrose_shrinkage(X)
+> Losses(precision_MP_shrink, Sigma = Sigma)
+Estimation of the precision matrix, method = Moore-Penrose shrinkage (centered)
+n = 100, p = 200, c_n = 2.020202
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2           46.8271805   9365.43609
+InverseFrobenius2     0.2395577     47.91154
+EuclideanEigenvalues 46.7607904   9352.15809
+> 
+> estimatedCov_shrink = cov_analytical_NL_shrinkage(X)
+> Losses(estimatedCov_shrink, Sigma = Sigma)
+Estimation of the covariance matrix, method = Analytical NL shrinkage (centered)
+n = 100, p = 200, c_n = 2.020202
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2           0.07139096     14.27819
+EuclideanEigenvalues 0.03041085      6.08217
+> 
+> L = Losses(estimatedCov_shrink, Sigma = Sigma)
+> as.matrix(L)
+                     Normalized Unnormalized
+Frobenius2           0.07139096     14.27819
+EuclideanEigenvalues 0.03041085      6.08217
+> as.data.frame(L)
+                     Normalized Unnormalized
+Frobenius2           0.07139096     14.27819
+EuclideanEigenvalues 0.03041085      6.08217
+> as.numeric(L)
+            Frobenius2_Normalized   EuclideanEigenvalues_Normalized 
+                       0.07139096                        0.03041085 
+          Frobenius2_Unnormalized EuclideanEigenvalues_Unnormalized 
+                      14.27819268                        6.08216988 
+> as.double(L)
+            Frobenius2_Normalized   EuclideanEigenvalues_Normalized 
+                       0.07139096                        0.03041085 
+          Frobenius2_Unnormalized EuclideanEigenvalues_Unnormalized 
+                      14.27819268                        6.08216988 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("Losses", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("MPR")
+> ### * MPR
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MPR
+> ### Title: Moore-Penrose-Ridge
+> ### Aliases: MPR
+> 
+> ### ** Examples
+> 
+> 
+> n = 10
+> p = 5 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> 
+> Ip = diag(nrow = p)
+> for (t in c(0.01, 0.2, 0.5, 1, 2)){
++   precision_MPR_Cent = MPR(X, centeredCov = TRUE, t = t)
++   
++   Jn <- diag(n) - matrix(1/n, nrow = n, ncol = n)
++   S = t(X) %*% Jn %*% X / (n-1)
++   precision_ridge = solve(S + t * Ip)
++   precision_MPR_Cent_alternative_expression = 
++     precision_ridge %*% S %*% precision_ridge
++   precision_MP = Moore_Penrose(X, centeredCov = TRUE)
++ 
++   cat("t = ", t,", Moore-Penrose  , loss =", 
++     LossFrobenius2(precision_MP, Sigma = Sigma, type = "precision"), "\n")
++   cat("t = ", t,", ridge          , loss =", 
++     LossFrobenius2(precision_ridge, Sigma = Sigma, type = "precision"), "\n")
++   cat("t = ", t,", MPR            , loss =", 
++     LossFrobenius2(precision_MPR_Cent, Sigma = Sigma,
++                    type = "precision"), "\n")
++   cat("t = ", t,", MPR alternative, loss =", 
++     LossFrobenius2(precision_MPR_Cent_alternative_expression, Sigma = Sigma,
++                    type = "precision"), "\n")
++ }
+t =  0.01 , Moore-Penrose  , loss = 80.95748 
+t =  0.01 , ridge          , loss = 7455.672 
+t =  0.01 , MPR            , loss = 80.96024 
+t =  0.01 , MPR alternative, loss = 80.96024 
+t =  0.2 , Moore-Penrose  , loss = 80.95748 
+t =  0.2 , ridge          , loss = 60.21847 
+t =  0.2 , MPR            , loss = 81.00646 
+t =  0.2 , MPR alternative, loss = 81.00646 
+t =  0.5 , Moore-Penrose  , loss = 80.95748 
+t =  0.5 , ridge          , loss = 67.78747 
+t =  0.5 , MPR            , loss = 81.05956 
+t =  0.5 , MPR alternative, loss = 81.05956 
+t =  1 , Moore-Penrose  , loss = 80.95748 
+t =  1 , ridge          , loss = 73.61757 
+t =  1 , MPR            , loss = 81.11524 
+t =  1 , MPR alternative, loss = 81.11524 
+t =  2 , Moore-Penrose  , loss = 80.95748 
+t =  2 , ridge          , loss = 77.17614 
+t =  2 , MPR            , loss = 81.1718 
+t =  2 , MPR alternative, loss = 81.1718 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MPR", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("MPR_higher_order_shrinkage")
+> ### * MPR_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MPR_higher_order_shrinkage
+> ### Title: Moore-Penrose-Ridge higher order shrinkage
+> ### Aliases: MPR_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 50
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> t = 10
+> 
+> precision_MPR_Cent = MPR_shrinkage(X, centeredCov = TRUE, t = t)
+> precision_MPR_NoCent = MPR_shrinkage(X, centeredCov = FALSE, t = t)
+> 
+> LossFrobenius2(precision_MPR_Cent, Sigma = Sigma)
+[1] 53.1847
+> LossFrobenius2(precision_MPR_NoCent, Sigma = Sigma)
+[1] 53.17345
+> 
+> for (m in 0:3){
++   cat("m = ", m, "\n")
++   prec_higher_order_shrinkage_Cent = 
++       MPR_higher_order_shrinkage(X, m = m, centeredCov = TRUE, t = t)
++       
++   prec_higher_order_shrinkage_NoCent = 
++       MPR_higher_order_shrinkage(X, m = m, centeredCov = FALSE, t = t)
++       
++   print(LossFrobenius2(prec_higher_order_shrinkage_Cent, Sigma = Sigma))
++   
++   print(LossFrobenius2(prec_higher_order_shrinkage_NoCent, Sigma = Sigma))
++ }
+m =  0 
+[1] 53.66228
+[1] 53.7023
+m =  1 
+bell_polynomials.cpp:12:29: runtime error: signed integer overflow: 4472995859186094240 + 5516694892996182896 cannot be represented in type 'long long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior bell_polynomials.cpp:12:29 
+[1] 53.1847
+[1] 53.17345
+m =  2 
+[1] 52.90244
+[1] 52.84389
+m =  3 
+[1] 52.9483
+[1] 52.87176
+> 
+> prec_higher_order_Cent2 = MPR_higher_order_shrinkage(X, m = 2, verbose = 1)
+Starting `MPR_higher_order_shrinkage_optimal` (with unknown t)...
+*  n =  50 
+*  p =  100 
+*  centered case
+*  c_n =  2.040816 
+
+*  m =  2 
+Computation of the default grid for optimization purpose: from = 0.003065964  , to =  3.259737  , by =  0.006131928  , length =  532 
+Grid length  532  exceeds max_length  100 . Now changed to use a grid of length 'max_length'.
+Starting `smoothed_optimization` ... 
+k =  5 
+*  t_optimal =  0.9899358 
+> 
+> prec_higher_order_Cent1 = MPR_higher_order_shrinkage(X, m = 1, t = 100)
+> 
+> prec_identity_semioptimal_Cent = MPR_shrinkage(X, t = 100)
+>       
+> prec_general_semioptimal_Cent = MPR_shrinkage(X, t = 100, Pi0 = diag(p))
+> 
+> coef(prec_higher_order_Cent1)
+     alpha_0      alpha_1 
+    1.557685 -1116.582312 
+> # Here in the linear shrinkage case, the coefficient beta plays
+> # actually the role of alpha_0 in the higher-order case.
+> coef(prec_identity_semioptimal_Cent)
+       alpha         beta 
+-1116.581665     1.557685 
+> coef(prec_general_semioptimal_Cent)
+       alpha         beta 
+-1116.581889     1.557685 
+> 
+> LossFrobenius2(prec_higher_order_Cent1, Sigma = Sigma)
+[1] 53.28836
+> LossFrobenius2(prec_identity_semioptimal_Cent, Sigma = Sigma)
+[1] 53.28836
+> LossFrobenius2(prec_higher_order_Cent2, Sigma = Sigma)
+[1] 52.98854
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MPR_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("MPR_shrinkage")
+> ### * MPR_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MPR_shrinkage
+> ### Title: Moore-Penrose-Ridge shrinkage with general target
+> ### Aliases: MPR_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 10
+> p = 5 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> 
+> # Estimation with default parameters (optimization) and identity target
+> precision_MPR_optimal = MPR_shrinkage(X)
+> 
+> cat("loss = ", LossFrobenius2(precision_MPR_optimal, Sigma = Sigma),
++     ", t opt = ", get_t(precision_MPR_optimal), 
++     ", alpha opt = ", coef(precision_MPR_optimal)["alpha"],
++     ", beta opt = ", coef(precision_MPR_optimal)["beta"], "\n", sep = "")
+loss = 331000, t opt = 3.631459, alpha opt = 21407.61, beta opt = -13.39468
+> 
+> # Estimation with default parameters (optimization) and oracle target
+> oracle = solve(0.99 * Sigma + 0.01 * diag(nrow = p))
+> precision_MPR_optimal_oracle = MPR_shrinkage(X, Pi0 = oracle)
+>   
+> cat("loss = ", LossFrobenius2(precision_MPR_optimal_oracle, Sigma = Sigma),
++     ", t = ", get_t(precision_MPR_optimal_oracle), 
++     ", alpha opt = ", coef(precision_MPR_optimal)["alpha"],
++     ", beta opt = ", coef(precision_MPR_optimal)["beta"], "\n", sep = "")
+loss = 358667.5, t = 3.631459, alpha opt = 21407.61, beta opt = -13.39468
+> 
+> # Trying suboptimal alpha and beta
+> t_opt = get_t(precision_MPR_optimal)
+> 
+> precision_MPR = MPR_shrinkage(X, t = t_opt, alpha = 1, beta = 0)
+> cat("loss = ", LossFrobenius2(precision_MPR, Sigma = Sigma))
+loss =  81.21025> 
+> # Trying suboptimal t, alpha and beta
+> precision_MPR = MPR_shrinkage(X, t = 1, alpha = 1, beta = 0)
+>    
+> cat("loss = ", LossFrobenius2(precision_MPR, Sigma = Sigma))
+loss =  81.11524> 
+> # Comparing with the non-shrinked version
+> precision_MPR_no_shrink = MPR(X, t = t_opt)
+>                                       
+> cat("loss = ", LossFrobenius2(precision_MPR_no_shrink, Sigma = Sigma))
+loss =  81.21025> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MPR_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("Moore_Penrose")
+> ### * Moore_Penrose
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: Moore_Penrose
+> ### Title: Moore-Penrose inverse of the sample covariance matrix
+> ### Aliases: Moore_Penrose
+> 
+> ### ** Examples
+> 
+> 
+> ## n < p case
+> 
+> n = 50
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> iS_MP = Moore_Penrose(X, centeredCov = TRUE)
+> # Convert to matrix class for computations
+> iS_MP = as.matrix(iS_MP)
+> 
+> # Sample covariance matrix
+> Y = t(X)
+> Jn <- diag(n) - matrix(1/n, nrow = n, ncol = n)
+> S <- Y %*% Jn %*% t(Y) / (n-1)
+> 
+> # We test iS_MP %*% S %*% iS_MP == iS_MP
+> sum((iS_MP %*% S %*% iS_MP - iS_MP)^2)
+[1] 8.278996e-27
+> 
+> # We test S %*% iS_MP %*% S == S
+> sum((S %*% iS_MP %*% S - S)^2)
+[1] 1.287941e-27
+> 
+> # We test S %*% iS_MP == t(S %*% iS_MP)
+> sum((S %*% iS_MP - t(S %*% iS_MP))^2)
+[1] 2.866585e-27
+> 
+> # We test iS_MP %*% S == t(iS_MP %*% S)
+> sum((iS_MP %*% S - t(iS_MP %*% S))^2)
+[1] 5.221807e-27
+> 
+> 
+> ## n > p case
+> 
+> n = 50
+> p = n / 2
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> iS_MP = Moore_Penrose(X, centeredCov = TRUE)
+> 
+> # Here this is the same thing as inverting the sample covariance matrix:
+> as.matrix(iS_MP) - solve(cov(X))
+               [,1]          [,2]          [,3]          [,4]          [,5]
+ [1,]  9.769963e-15  0.000000e+00  9.547918e-15 -5.551115e-15  1.376677e-14
+ [2,]  1.554312e-15 -1.332268e-15 -3.996803e-15  4.996004e-15 -4.107825e-15
+ [3,] -1.942890e-14  7.549517e-15 -1.687539e-14  6.661338e-16 -5.773160e-15
+ [4,]  1.043610e-14 -2.192690e-15  7.105427e-15  8.881784e-16  1.509903e-14
+ [5,]  1.776357e-14 -8.770762e-15  2.042810e-14 -3.996803e-15  5.329071e-15
+ [6,] -5.551115e-17 -4.551914e-15  3.885781e-15  1.776357e-15 -1.143530e-14
+ [7,]  1.776357e-15  9.992007e-16  9.103829e-15 -6.217249e-15  8.437695e-15
+ [8,] -7.327472e-15  1.831868e-15 -2.886580e-15 -1.998401e-15 -1.332268e-14
+ [9,]  1.243450e-14  1.110223e-15  4.107825e-15  0.000000e+00  3.508305e-14
+[10,] -1.865175e-14  7.466250e-15 -2.353673e-14  7.993606e-15 -4.440892e-15
+[11,]  1.421085e-14 -5.440093e-15  1.154632e-14  1.332268e-15  1.065814e-14
+[12,]  1.110223e-15 -4.662937e-15  3.552714e-15  1.554312e-15 -1.521006e-14
+[13,] -7.105427e-15  3.330669e-16 -8.437695e-15  6.217249e-15 -1.731948e-14
+[14,]  9.547918e-15 -8.992806e-15  2.575717e-14 -1.110223e-14 -1.243450e-14
+[15,]  2.220446e-15 -4.329870e-15  1.687539e-14 -1.154632e-14 -2.992051e-14
+[16,]  6.661338e-15 -4.884981e-15  1.110223e-14 -4.218847e-15 -1.376677e-14
+[17,] -2.398082e-14  5.606626e-15 -1.065814e-14 -3.996803e-15 -1.332268e-14
+[18,] -1.643130e-14  3.330669e-16  1.554312e-15 -9.325873e-15 -3.996803e-14
+[19,]  4.884981e-15 -4.718448e-16  2.498002e-16  4.884981e-15  1.598721e-14
+[20,] -1.332268e-14  8.881784e-16 -1.207368e-14  4.440892e-15 -2.664535e-14
+[21,]  2.486900e-14  2.386980e-15 -4.440892e-16  7.105427e-15  5.506706e-14
+[22,]  4.052314e-15 -6.827872e-15  3.064216e-14 -1.998401e-14 -2.797762e-14
+[23,]  5.995204e-15 -2.720046e-15  6.661338e-15 -1.332268e-15  3.996803e-15
+[24,]  4.662937e-15 -2.997602e-15  1.842970e-14 -1.154632e-14 -6.217249e-15
+[25,]  7.993606e-15 -3.774758e-15  2.819966e-14 -1.776357e-14 -3.552714e-15
+               [,6]          [,7]          [,8]          [,9]         [,10]
+ [1,]  2.664535e-15  8.881784e-16  4.440892e-16  4.440892e-16 -5.329071e-15
+ [2,] -2.275957e-15  6.661338e-15 -1.831868e-15  3.108624e-15 -7.494005e-16
+ [3,] -4.551914e-15 -7.355228e-15  4.884981e-15 -8.326673e-15  4.440892e-16
+ [4,]  4.329870e-15  4.884981e-15 -4.662937e-15  1.554312e-14 -5.329071e-15
+ [5,]  3.219647e-15  2.220446e-15 -1.021405e-14  7.993606e-15  7.105427e-15
+ [6,] -1.065814e-14  2.886580e-15 -1.831868e-15  5.551115e-15  6.175616e-15
+ [7,]  5.773160e-15 -5.329071e-15  1.110223e-15  3.552714e-15  4.440892e-15
+ [8,] -3.219647e-15 -2.886580e-15  1.776357e-15 -8.881784e-15  7.077672e-15
+ [9,]  8.215650e-15  4.440892e-15 -4.662937e-15  7.105427e-15 -1.820766e-14
+[10,] -5.384582e-15 -4.440892e-15  8.396062e-15 -7.549517e-15 -1.243450e-14
+[11,]  8.881784e-16  5.329071e-15 -4.440892e-15  1.720846e-14 -3.996803e-15
+[12,] -4.218847e-15  3.996803e-15  6.661338e-16  6.217249e-15  7.188694e-15
+[13,] -9.992007e-15  2.664535e-15  2.220446e-16 -3.552714e-15  3.996803e-15
+[14,]  5.329071e-15 -4.884981e-15 -1.149081e-14 -8.881784e-16  2.398082e-14
+[15,]  1.776357e-15 -7.993606e-15  0.000000e+00 -1.554312e-14  2.176037e-14
+[16,]  4.163336e-16  1.776357e-15  2.220446e-15  8.881784e-16  8.215650e-15
+[17,] -5.551115e-15 -6.716849e-15  8.215650e-15 -1.332268e-14  1.776357e-15
+[18,] -1.443290e-15 -1.731948e-14  7.549517e-15 -2.309264e-14  2.597922e-14
+[19,] -4.218847e-15  8.881784e-15 -8.659740e-15  2.042810e-14 -3.996803e-15
+[20,] -8.326673e-15  4.440892e-16  4.440892e-15 -6.217249e-15  7.993606e-15
+[21,]  1.054712e-14  1.776357e-14 -1.287859e-14  2.842171e-14 -2.575717e-14
+[22,]  5.773160e-15 -1.465494e-14 -6.883383e-15 -1.004752e-14  4.085621e-14
+[23,]  3.164136e-15  4.440892e-16 -1.110223e-15  8.715251e-15  3.552714e-15
+[24,]  8.881784e-15 -9.325873e-15 -3.219647e-15 -6.661338e-15  1.776357e-14
+[25,]  1.287859e-14 -1.243450e-14 -3.885781e-15 -4.440892e-16  2.664535e-14
+              [,11]         [,12]         [,13]         [,14]         [,15]
+ [1,] -1.776357e-15 -8.215650e-15  4.884981e-15  1.754152e-14  6.661338e-15
+ [2,]  3.663736e-15  2.886580e-15 -6.217249e-15 -9.436896e-15 -6.439294e-15
+ [3,] -1.199041e-14  1.332268e-14  3.108624e-15  5.773160e-15  1.931788e-14
+ [4,]  6.217249e-15 -1.021405e-14  2.664535e-15  1.065814e-14 -7.327472e-15
+ [5,]  6.661338e-15 -1.798561e-14  2.664535e-15 -7.105427e-15 -1.759703e-14
+ [6,] -3.108624e-15 -4.218847e-15 -5.995204e-15 -1.276756e-14 -4.551914e-15
+ [7,] -3.108624e-15 -7.716050e-15  1.287859e-14  1.154632e-14  6.661338e-15
+ [8,] -5.107026e-15  5.884182e-15  0.000000e+00 -1.837419e-14  1.332268e-15
+ [9,]  3.441691e-15 -1.598721e-14  3.108624e-15  4.352074e-14  3.552714e-15
+[10,] -6.661338e-15  2.092770e-14 -7.993606e-15  1.065814e-14  1.643130e-14
+[11,]  5.329071e-15 -1.465494e-14  2.220446e-16  9.436896e-15 -9.325873e-15
+[12,]  1.998401e-15  1.776357e-15 -2.331468e-15 -2.353673e-14 -7.327472e-15
+[13,] -3.774758e-15  7.660539e-15 -1.065814e-14 -1.687539e-14 -1.998401e-15
+[14,]  1.665335e-15 -1.731948e-14  1.021405e-14 -2.842171e-14 -1.909584e-14
+[15,] -4.440892e-15 -4.662937e-15  4.218847e-15 -4.218847e-14 -1.332268e-14
+[16,]  1.859624e-15 -4.884981e-15  7.216450e-16 -2.176037e-14 -8.881784e-15
+[17,] -1.598721e-14  1.421085e-14  1.776357e-15 -1.304512e-15  2.020606e-14
+[18,] -7.771561e-15  1.687539e-14  1.110223e-14 -4.152234e-14  4.440892e-15
+[19,]  8.881784e-16 -9.769963e-15 -2.664535e-15  1.332268e-14 -4.440892e-15
+[20,] -3.996803e-15  1.509903e-14 -7.105427e-15 -2.842171e-14  1.776357e-15
+[21,]  1.687539e-14 -1.909584e-14 -2.664535e-15  4.884981e-14 -1.154632e-14
+[22,] -3.108624e-15 -1.285083e-14  2.042810e-14 -4.707346e-14 -1.421085e-14
+[23,]  3.996803e-15 -5.107026e-15  3.996803e-15  1.332268e-15 -5.773160e-15
+[24,]  6.661338e-16 -7.660539e-15  1.509903e-14 -1.421085e-14 -7.549517e-15
+[25,]  4.440892e-16 -1.451617e-14  2.664535e-14 -1.776357e-14 -5.662137e-15
+              [,16]         [,17]         [,18]         [,19]         [,20]
+ [1,] -1.021405e-14  1.129652e-14  7.549517e-15  1.154632e-14 -8.881784e-15
+ [2,]  3.441691e-15 -6.272760e-15 -9.769963e-15 -1.221245e-15 -2.220446e-15
+ [3,]  1.421085e-14 -1.776357e-15  6.050715e-15 -1.942890e-14  1.884604e-14
+ [4,] -1.720846e-14  9.769963e-15 -1.065814e-14  1.909584e-14 -1.554312e-14
+ [5,] -1.887379e-14  1.199041e-14 -5.773160e-15  1.509903e-14 -2.042810e-14
+ [6,]  1.443290e-15 -4.440892e-16 -6.550316e-15 -7.105427e-15 -1.332268e-15
+ [7,] -1.332268e-14  2.164935e-14  4.440892e-15  5.329071e-15 -3.996803e-15
+ [8,]  1.243450e-14 -3.108624e-15  3.774758e-15 -1.620926e-14  1.199041e-14
+ [9,] -2.220446e-14  1.065814e-14  1.065814e-14  3.019807e-14 -2.131628e-14
+[10,]  2.042810e-14 -1.509903e-14  1.998401e-15 -1.554312e-14  1.776357e-14
+[11,] -1.833256e-14  7.993606e-15 -8.881784e-15  1.953993e-14 -1.953993e-14
+[12,]  2.220446e-15 -4.440892e-16 -9.103829e-15 -7.105427e-15  1.332268e-15
+[13,]  1.315614e-14 -1.199041e-14 -2.664535e-15 -1.554312e-14  9.769963e-15
+[14,] -1.332268e-14  1.854072e-14  1.110223e-15 -2.664535e-15 -7.105427e-15
+[15,]  7.105427e-15 -2.220446e-16  1.199041e-14 -1.509903e-14  7.993606e-15
+[16,]  1.776357e-15 -2.220446e-15 -3.552714e-15  0.000000e+00 -2.664535e-15
+[17,]  1.598721e-14  3.552714e-15  1.475209e-14 -2.908784e-14  2.331468e-14
+[18,]  2.042810e-14 -1.637579e-15  1.243450e-14 -3.641532e-14  2.842171e-14
+[19,] -1.243450e-14  1.110223e-14 -1.776357e-14  1.243450e-14 -1.332268e-14
+[20,]  1.998401e-14 -1.243450e-14 -4.440892e-15 -2.486900e-14  1.776357e-14
+[21,] -3.286260e-14  7.993606e-15 -1.953993e-14  5.506706e-14 -3.907985e-14
+[22,] -7.993606e-15  2.220446e-14  8.881784e-15 -1.693090e-14  4.662937e-15
+[23,] -1.054712e-14  1.065814e-14 -7.438494e-15  9.769963e-15 -7.771561e-15
+[24,] -1.110223e-14  1.687539e-14  8.187895e-15  4.440892e-16 -1.776357e-15
+[25,] -1.865175e-14  3.375078e-14  4.329870e-15  3.108624e-15 -2.664535e-15
+              [,21]         [,22]         [,23]         [,24]         [,25]
+ [1,] -7.105427e-15  9.769963e-15 -4.218847e-15  9.547918e-15  8.437695e-15
+ [2,]  8.604228e-15 -5.662137e-15  3.774758e-15 -1.554312e-15  2.220446e-15
+ [3,] -1.154632e-14  1.953993e-14  4.440892e-16  4.218847e-15 -8.881784e-15
+ [4,]  1.421085e-14 -7.549517e-15 -4.440892e-16  1.554312e-15 -3.552714e-15
+ [5,] -8.881784e-16 -2.620126e-14 -5.329071e-15 -2.664535e-15 -5.329071e-15
+ [6,]  1.554312e-15 -9.769963e-15 -2.220446e-15 -5.995204e-15  0.000000e+00
+ [7,] -9.769963e-15 -1.776357e-15 -8.437695e-15  1.332268e-15 -1.332268e-14
+ [8,] -1.132427e-14 -7.771561e-15 -8.881784e-16 -7.382983e-15 -8.992806e-15
+ [9,]  1.065814e-14  2.353673e-14  4.274359e-15  2.442491e-14  1.731948e-14
+[10,]  6.217249e-15  3.197442e-14  6.661338e-15  8.881784e-15  1.243450e-14
+[11,]  1.598721e-14 -6.633583e-15 -8.881784e-16  1.554312e-15  5.329071e-15
+[12,]  4.884981e-15 -1.601497e-14 -8.881784e-16 -1.065814e-14 -5.662137e-15
+[13,]  1.776357e-15  1.332268e-15  2.664535e-15 -2.664535e-15  2.664535e-15
+[14,] -2.309264e-14 -4.174439e-14 -1.021405e-14 -1.776357e-14 -2.664535e-14
+[15,] -2.486900e-14 -2.753353e-14 -8.659740e-15 -1.865175e-14 -1.687539e-14
+[16,] -1.776357e-15 -1.953993e-14 -3.996803e-15 -1.199041e-14 -3.774758e-15
+[17,] -2.486900e-14  2.242651e-14 -3.552714e-15  5.773160e-15 -4.440892e-15
+[18,] -3.730349e-14 -2.176037e-14 -9.214851e-15 -2.359224e-14 -2.786660e-14
+[19,]  1.776357e-14 -4.329870e-15  8.881784e-16  4.884981e-15 -8.881784e-16
+[20,] -1.776357e-15 -4.662937e-15  2.442491e-15 -1.154632e-14 -6.217249e-15
+[21,]  4.263256e-14  5.329071e-15  1.154632e-14  2.131628e-14  1.421085e-14
+[22,] -4.041212e-14 -6.039613e-14 -1.865175e-14 -3.197442e-14 -4.796163e-14
+[23,]  6.217249e-15 -1.376677e-14 -2.664535e-15 -4.440892e-15 -8.881784e-15
+[24,] -2.309264e-14 -3.019807e-14 -9.325873e-15 -1.421085e-14 -2.486900e-14
+[25,] -2.842171e-14 -4.263256e-14 -1.776357e-14 -2.131628e-14 -4.263256e-14
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("Moore_Penrose", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("Moore_Penrose_higher_order_shrinkage")
+> ### * Moore_Penrose_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: Moore_Penrose_higher_order_shrinkage
+> ### Title: Moore-Penrose higher order shrinkage of the precision matrix
+> ### Aliases: Moore_Penrose_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 10
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> prec_MoorePenrose_Cent = Moore_Penrose_shrinkage(X, centeredCov = TRUE)
+> prec_MoorePenrose_NoCent = Moore_Penrose_shrinkage(X, centeredCov = FALSE)
+> 
+> print(LossFrobenius2(prec_MoorePenrose_Cent, Sigma))
+[1] 131.8981
+> print(LossFrobenius2(prec_MoorePenrose_NoCent, Sigma))
+[1] 131.7924
+> 
+> for (m in 0:3){
++   cat("m = ", m, "\n")
++   precision_higher_order_shrinkage_Cent = 
++       Moore_Penrose_higher_order_shrinkage(X, m = m, centeredCov = TRUE)
++       
++   precision_higher_order_shrinkage_NoCent = 
++       Moore_Penrose_higher_order_shrinkage(X, m = m, centeredCov = FALSE)
++       
++   print(LossFrobenius2(precision_higher_order_shrinkage_Cent, Sigma))
++   
++   print(LossFrobenius2(precision_higher_order_shrinkage_NoCent, Sigma))
++ }
+m =  0 
+[1] 131.9573
+[1] 131.7139
+m =  1 
+[1] 131.8981
+[1] 131.7924
+m =  2 
+[1] 133.6773
+[1] 132.8981
+m =  3 
+[1] 221.2517
+[1] 132.913
+> 
+> 
+> # Example for the case p < n
+> n = 10
+> p = n / 2
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> prec_MoorePenrose_Cent = Moore_Penrose_shrinkage(X, centeredCov = TRUE)
+> prec_MoorePenrose_NoCent = Moore_Penrose_shrinkage(X, centeredCov = FALSE)
+> 
+> print(LossFrobenius2(prec_MoorePenrose_Cent, Sigma))
+[1] 69.80595
+> print(LossFrobenius2(prec_MoorePenrose_NoCent, Sigma))
+[1] 96.44006
+> 
+> for (m in 0:3){
++   cat("m = ", m, "\n")
++   prec_higher_order_shrinkage_Cent = 
++       Moore_Penrose_higher_order_shrinkage(X, m = m, centeredCov = TRUE)
++       
++   prec_higher_order_shrinkage_NoCent = 
++       Moore_Penrose_higher_order_shrinkage(X, m = m, centeredCov = FALSE)
++       
++   print(LossFrobenius2(prec_higher_order_shrinkage_Cent, Sigma))
++   
++   print(LossFrobenius2(prec_higher_order_shrinkage_NoCent, Sigma))
++       
++   print(LossInverseFrobenius2(prec_higher_order_shrinkage_Cent, Sigma))
++   
++   print(LossInverseFrobenius2(prec_higher_order_shrinkage_NoCent, Sigma))
++ }
+m =  0 
+[1] 477.274
+[1] 475.342
+[1] 0.3211973
+[1] 0.3160493
+m =  1 
+[1] 448.337
+[1] 434.8684
+[1] 0.3003684
+[1] 0.2886746
+m =  2 
+[1] 432.8057
+[1] 418.2846
+[1] 0.2803999
+[1] 0.2648216
+m =  3 
+Warning in Moore_Penrose_higher_order_shrinkage(X = X, m = m, centeredCov = TRUE) :
+  m is too large compared to p. Therefore the mathematical (asymptotic) validity of the estimator may not hold. Here we see m = 3, p = 5
+Warning in Moore_Penrose_higher_order_shrinkage(X = X, m = m, centeredCov = FALSE) :
+  m is too large compared to p. Therefore the mathematical (asymptotic) validity of the estimator may not hold. Here we see m = 3, p = 5
+[1] 4417.676
+[1] 10347.91
+[1] 20.03348
+[1] 65.73397
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("Moore_Penrose_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("Moore_Penrose_shrinkage")
+> ### * Moore_Penrose_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: Moore_Penrose_shrinkage
+> ### Title: First-order shrinkage of the Moore-Penrose inverse towards a
+> ###   fixed target
+> ### Aliases: Moore_Penrose_shrinkage
+> 
+> ### ** Examples
+> 
+> n = 50
+> p = 5 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> precision_MoorePenrose_Cent = Moore_Penrose_shrinkage(X, centeredCov = TRUE)
+>    
+> precision_MoorePenrose_NoCent = Moore_Penrose_shrinkage(X, centeredCov = FALSE)
+> 
+> precisionTrue = solve(Sigma)
+> 
+> estimatedCov_NLshrink = cov_analytical_NL_shrinkage(X)
+> estimatedCov_QISshrink = cov_quadratic_inverse_shrinkage(X)
+> 
+> precision_NLshrink = solve(estimatedCov_NLshrink)
+> precision_QISshrink = solve(estimatedCov_QISshrink)
+> 
+> LossFrobenius2(precision_MoorePenrose_Cent, Sigma = Sigma)
+[1] 45.32999
+> LossFrobenius2(precision_MoorePenrose_NoCent, Sigma = Sigma)
+[1] 45.33798
+> LossFrobenius2(precision_NLshrink, Sigma = Sigma, type = "precision")
+[1] 42.23286
+> LossFrobenius2(precision_QISshrink, Sigma = Sigma, type = "precision")
+[1] 42.60926
+> 
+> # We now use the true value of the precision matrix as a target for shrinkage
+> precision_MoorePenrose_Cent_trueSigma = 
++   Moore_Penrose_shrinkage(X, centeredCov = TRUE, Pi0 = solve(Sigma))
+> precision_MoorePenrose_NoCent_trueSigma = 
++   Moore_Penrose_shrinkage(X, centeredCov = FALSE, Pi0 = solve(Sigma))
+> 
+> LossFrobenius2(precision_MoorePenrose_Cent_trueSigma, Sigma = Sigma)
+[1] 31.86704
+> LossFrobenius2(precision_MoorePenrose_NoCent_trueSigma, Sigma = Sigma)
+[1] 33.58236
+> # this is indeed much closer than before
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("Moore_Penrose_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("as.matrix.Estimator")
+> ### * as.matrix.Estimator
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: as.matrix.Estimator
+> ### Title: Conversion of estimated matrices to matrix class and other
+> ###   generics
+> ### Aliases: as.matrix.Estimator as.matrix.PrecisionMatrix
+> ###   as.matrix.CovarianceMatrix as.double.PortfolioWeights
+> ###   coef.EstimatedPrecisionMatrix coef.EstimatedCovarianceMatrix
+> ###   coef.EstimatedPortfolioWeights get_t
+> 
+> ### ** Examples
+> 
+> p <- 5
+> X <- matrix(rnorm(3 * p), ncol = p)
+> 
+> precision <- ridge_shrinkage(X)
+> 
+> # Extract the estimated matrix
+> as.matrix(precision)
+            [,1]        [,2]       [,3]       [,4]       [,5]
+[1,]  2.75649219 -0.04297612  0.2278762  1.6193696 -2.7434007
+[2,] -0.04297612  8.22544892 -0.3715193 -2.8202161 -3.0375991
+[3,]  0.22787618 -0.37151935  1.8144009  0.5177261 -0.4407062
+[4,]  1.61936960 -2.82021608  0.5177261  5.4985612 -3.0441832
+[5,] -2.74340068 -3.03759908 -0.4407062 -3.0441832 10.7036473
+> 
+> # Extract estimator coefficients
+> coef(precision)
+    alpha      beta 
+-36.28432  20.01440 
+> 
+> # Extract the ridge parameter
+> get_t(precision)
+[1] 1.985849
+> 
+> weights <- GMV_Moore_Penrose(X)
+> 
+> # Extract portfolio weights
+> as.numeric(weights)
+[1]   2.2691521  25.2220782  -0.9034992  -7.1240629 -18.4636682
+> as.double(weights) # Same function with a different name
+[1]   2.2691521  25.2220782  -0.9034992  -7.1240629 -18.4636682
+> 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("as.matrix.Estimator", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_NL_oracle")
+> ### * cov_NL_oracle
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_NL_oracle
+> ### Title: Finite sample nonlinear oracle estimator of the covariance
+> ###   matrix
+> ### Aliases: cov_NL_oracle
+> 
+> ### ** Examples
+> 
+> p = 10
+> Sigma = diag(1:p)
+> n = 5
+> 
+> # True mean is zero
+> 
+> X <- MASS::mvrnorm(n = n, mu = rep(0,p), Sigma = Sigma)
+> cov_usual = cov_with_centering(X, centeredCov = TRUE)
+> cov_oracle = cov_NL_oracle(X, Sigma = Sigma, centeredCov = TRUE)
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_NL_oracle", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_analytical_NL_shrinkage")
+> ### * cov_analytical_NL_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_analytical_NL_shrinkage
+> ### Title: Analytical non-linear shrinkage from Ledoit and Wolf (2020)
+> ### Aliases: cov_analytical_NL_shrinkage
+> 
+> ### ** Examples
+> 
+> p = 200
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> X <- MASS::mvrnorm(n = 100, mu = mu, Sigma=Sigma)
+> estimatedCov_sample = cov(X)
+> estimatedCov_shrink = cov_analytical_NL_shrinkage(X)
+> 
+> # We now compare the distance between the true covariance matrix and both estimators
+> LossFrobenius2(estimatedCov_sample, Sigma, type = "covariance")
+[1] 0.5493695
+> LossFrobenius2(estimatedCov_shrink, Sigma)
+[1] 0.07139096
+> 
+> LossEuclideanEigenvalues2(estimatedCov_sample, Sigma, type = "covariance")
+[1] 0.3499445
+> LossEuclideanEigenvalues2(estimatedCov_shrink, Sigma)
+[1] 0.03041085
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_analytical_NL_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_higher_order_shrinkage")
+> ### * cov_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_higher_order_shrinkage
+> ### Title: Higher order shrinkage for estimation of the covariance matrix
+> ### Aliases: cov_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> p = 100
+> n = 20
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> 
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> estimatedCov_sample = cov(X)
+> estimatedCov_analytical = cov_analytical_NL_shrinkage(X)
+> estimatedCov_QIS = cov_quadratic_inverse_shrinkage(X)
+> 
+> # We now compare the distances between the truth and the estimators.
+> Losses(estimatedCov_sample, Sigma, type = "covariance")
+Estimation of the covariance matrix
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2             1.554152     155.4152
+EuclideanEigenvalues   1.255097     125.5097
+> Losses(estimatedCov_analytical, Sigma)
+Estimation of the covariance matrix, method = Analytical NL shrinkage (centered)
+n = 20, p = 100, c_n = 5.263158
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2            0.1036459     10.36459
+EuclideanEigenvalues  0.0520239      5.20239
+> Losses(estimatedCov_QIS, Sigma)
+Estimation of the covariance matrix, method = Quadratic Inverse Shrinkage (centered)
+n = 20, p = 100, c_n = 5.263158
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2           0.08647611     8.647611
+EuclideanEigenvalues 0.06277291     6.277291
+> 
+> for (m in 0:3){
++   estimatedCov_shrink_higher = cov_higher_order_shrinkage(X, m = m)
++   
++   loss = LossFrobenius2(estimatedCov_shrink_higher, Sigma)
++   cat("m = ", m, ", loss = ", loss, "\n")
++   
++   print(coef(estimatedCov_shrink_higher))
++   cat("\n")
++ }
+m =  0 , loss =  0.08241559 
+    alpha 
+0.5376662 
+
+m =  1 , loss =  0.07902494 
+   alpha_0    alpha_1 
+0.50103218 0.06813532 
+
+m =  2 , loss =  0.07941312 
+   alpha_0    alpha_1    alpha_2 
+0.50298727 0.04732255 0.00480543 
+
+m =  3 , loss =  0.07938175 
+     alpha_0      alpha_1      alpha_2      alpha_3 
+ 0.502077733  0.093901510 -0.021270096  0.003205275 
+
+> 
+> oracle_Estimator = cov_NL_oracle(X, Sigma = Sigma)
+> Losses(oracle_Estimator, Sigma)
+Estimation of the covariance matrix, method = cov_NL_oracle (centered)
+n = 20, p = 100, c_n = 5.263158
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2           0.05747034     5.747034
+EuclideanEigenvalues 0.01744258     1.744258
+> 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_oracle_higher_order_shrinkage")
+> ### * cov_oracle_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_oracle_higher_order_shrinkage
+> ### Title: Oracle higher order shrinkage for estimation of the covariance
+> ###   matrix
+> ### Aliases: cov_oracle_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> p = 300
+> n = 600
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> 
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> estimatedCov_sample = cov(X)
+> estimatedCov_analytical = cov_analytical_NL_shrinkage(X)
+> estimatedCov_QIS = cov_quadratic_inverse_shrinkage(X)
+> 
+> # We now compare the distances between the truth and the estimators.
+> Losses(estimatedCov_sample, Sigma, type = "covariance")
+Estimation of the covariance matrix
+
+Losses:
+                     Normalized Unnormalized
+Frobenius2           0.13241947     39.72584
+EuclideanEigenvalues 0.04803339     14.41002
+> Losses(estimatedCov_analytical, Sigma)
+Estimation of the covariance matrix, method = Analytical NL shrinkage (centered)
+n = 600, p = 300, c_n = 0.5008347
+
+Losses:
+                      Normalized Unnormalized
+Frobenius2           0.042236871    12.671061
+EuclideanEigenvalues 0.008574536     2.572361
+> Losses(estimatedCov_QIS, Sigma)
+Estimation of the covariance matrix, method = Quadratic Inverse Shrinkage (centered)
+n = 600, p = 300, c_n = 0.5008347
+
+Losses:
+                      Normalized Unnormalized
+Frobenius2           0.042444964    12.733489
+EuclideanEigenvalues 0.007379961     2.213988
+> 
+> for (m in 0:5){
++   estimatedCov_shrink_higher = cov_higher_order_shrinkage(X, m = m)
++   
++   loss = LossFrobenius2(estimatedCov_shrink_higher, Sigma)
++   cat("m = ", m, ", loss = ", loss, "\n")
++   
++   print(coef(estimatedCov_shrink_higher))
++   
++   estimatedCov_shrink_higher_oracle = 
++     cov_oracle_higher_order_shrinkage(X, m = m, Sigma = Sigma)
++   
++   loss = LossFrobenius2(estimatedCov_shrink_higher_oracle, Sigma)
++   cat("m = ", m, ", loss = ", loss, "\n")
++   
++   print(coef(estimatedCov_shrink_higher_oracle))
++   cat("\n")
++ }
+m =  0 , loss =  0.08058026 
+    alpha 
+0.5134033 
+m =  0 , loss =  0.08056867 
+alpha 
+ 0.51 
+
+m =  1 , loss =  0.04980696 
+  alpha_0   alpha_1 
+0.3163387 0.3838398 
+m =  1 , loss =  0.0497904 
+  alpha_0   alpha_1 
+0.3154094 0.3790209 
+
+m =  2 , loss =  0.044498 
+   alpha_0    alpha_1    alpha_2 
+ 0.2285602  0.8387480 -0.3050718 
+m =  2 , loss =  0.0444504 
+   alpha_0    alpha_1    alpha_2 
+ 0.2203858  0.8714770 -0.3302523 
+
+m =  3 , loss =  0.04299268 
+   alpha_0    alpha_1    alpha_2    alpha_3 
+ 0.1778131  1.3151241 -1.0887102  0.3197981 
+m =  3 , loss =  0.04291556 
+   alpha_0    alpha_1    alpha_2    alpha_3 
+ 0.1614673  1.4245601 -1.2400735  0.3712926 
+
+m =  4 , loss =  0.04239167 
+   alpha_0    alpha_1    alpha_2    alpha_3    alpha_4 
+ 0.1303657  1.9989663 -3.0705282  2.1923216 -0.5496559 
+m =  4 , loss =  0.04230641 
+   alpha_0    alpha_1    alpha_2    alpha_3    alpha_4 
+ 0.1189355  2.0375556 -3.0165734  2.0498209 -0.4927110 
+
+m =  5 , loss =  0.0421086 
+    alpha_0     alpha_1     alpha_2     alpha_3     alpha_4     alpha_5 
+ 0.09320431  2.74705813 -6.36846006  7.48609020 -4.03211082  0.79872801 
+m =  5 , loss =  0.04201937 
+    alpha_0     alpha_1     alpha_2     alpha_3     alpha_4     alpha_5 
+ 0.08568341  2.70694941 -5.96756835  6.78669393 -3.60881752  0.71470315 
+
+> 
+> oracle_Estimator = cov_NL_oracle(X, Sigma = Sigma)
+> Losses(oracle_Estimator, Sigma)
+Estimation of the covariance matrix, method = cov_NL_oracle (centered)
+n = 600, p = 300, c_n = 0.5008347
+
+Losses:
+                      Normalized Unnormalized
+Frobenius2           0.041496043    12.448813
+EuclideanEigenvalues 0.008930514     2.679154
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_oracle_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_quadratic_inverse_shrinkage")
+> ### * cov_quadratic_inverse_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_quadratic_inverse_shrinkage
+> ### Title: Quadratic inverse shrinkage (QIS)
+> ### Aliases: cov_quadratic_inverse_shrinkage
+> 
+> ### ** Examples
+> 
+> p = 200
+> n = 400
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> estimatedCov_sample = cov(X)
+> estimatedCov_shrink = cov_quadratic_inverse_shrinkage(X)
+> 
+> # We now compare the distance between the true covariance matrix and both estimators
+> LossFrobenius2(estimatedCov_sample, Sigma, type = "covariance")
+[1] 0.1335997
+> LossFrobenius2(estimatedCov_shrink, Sigma)
+[1] 0.04308291
+> 
+> LossEuclideanEigenvalues2(estimatedCov_sample, Sigma, type = "covariance")
+[1] 0.04844668
+> LossEuclideanEigenvalues2(estimatedCov_shrink, Sigma)
+[1] 0.006231398
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_quadratic_inverse_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("cov_with_centering")
+> ### * cov_with_centering
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: cov_with_centering
+> ### Title: Computes the centered/noncentered sample covariance matrix and
+> ###   the corresponding concentration ratio
+> ### Aliases: cov_with_centering concentr_ratio
+> 
+> ### ** Examples
+> 
+> p = 10
+> Sigma = diag(1:p)
+> n = 5
+> 
+> # True mean is zero
+> 
+> X <- MASS::mvrnorm(n = n, mu = rep(0,p), Sigma = Sigma)
+> cov_cent = cov_with_centering(X, centeredCov = TRUE)
+> cov_noncent = cov_with_centering(X, centeredCov = FALSE)
+> concentr_ratio(n = n, p = p, centeredCov = TRUE, verbose = 1)
+*  n =  5 
+*  p =  10 
+*  centered case
+*  c_n =  2.5 
+
+[1] 2.5
+> concentr_ratio(n = n, p = p, centeredCov = FALSE, verbose = 1)
+*  n =  5 
+*  p =  10 
+*  non-centered case
+*  c_n =  2 
+
+[1] 2
+> 
+> LossFrobenius2(cov_cent, Sigma, type = "covariance")
+[1] 97.57727
+> LossFrobenius2(cov_noncent, Sigma, type = "covariance")
+[1] 62.98705
+> 
+> 
+> # True mean is not zero
+> 
+> X <- MASS::mvrnorm(n = n, mu = rep(20,p), Sigma = Sigma)
+> cov_cent = cov_with_centering(X, centeredCov = TRUE)
+> cov_noncent = cov_with_centering(X, centeredCov = FALSE)
+> concentr_ratio(n = n, p = p, centeredCov = TRUE, verbose = 1)
+*  n =  5 
+*  p =  10 
+*  centered case
+*  c_n =  2.5 
+
+[1] 2.5
+> concentr_ratio(n = n, p = p, centeredCov = FALSE, verbose = 1)
+*  n =  5 
+*  p =  10 
+*  non-centered case
+*  c_n =  2 
+
+[1] 2
+> 
+> LossFrobenius2(cov_cent, Sigma, type = "covariance")
+[1] 77.06225
+> LossFrobenius2(cov_noncent, Sigma, type = "covariance")
+[1] 1709992
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("cov_with_centering", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("inverse_NL_oracle")
+> ### * inverse_NL_oracle
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: inverse_NL_oracle
+> ### Title: Finite sample nonlinear oracle estimator of the precision matrix
+> ### Aliases: inverse_NL_oracle
+> 
+> ### ** Examples
+> 
+> 
+> p = 10
+> Sigma = diag(1:p)
+> n = 5
+> 
+> X <- MASS::mvrnorm(n = n, mu = rep(0,p), Sigma = Sigma)
+> precision_oracle = inverse_NL_oracle(X, Sigma = Sigma, centeredCov = TRUE)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("inverse_NL_oracle", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("prec_oracle_higher_order_shrinkage")
+> ### * prec_oracle_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: prec_oracle_higher_order_shrinkage
+> ### Title: Oracle higher order shrinkage of the precision matrix
+> ### Aliases: prec_oracle_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 50
+> p = 1.2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> for (m in 0:3){
++   cat("\nm = ", m, "\n")
++   cat("MP: \n")
++   precision_higher_order_shrinkage_Cent = Moore_Penrose_higher_order_shrinkage(
++       X, m = m, centeredCov = TRUE, verbose = 0)
++   
++   oracle = prec_oracle_higher_order_shrinkage(
++       X = X, m = m, Sigma = Sigma, nameEstimator = "Moore-Penrose",
++       centeredCov = TRUE,method_invM = "recursive", verbose = 0)
++       
++   print(LossInverseFrobenius2(precision_higher_order_shrinkage_Cent, Sigma))
++   print(LossInverseFrobenius2(oracle, Sigma))
++   
++   cat("ridge: \n")
++   precision_higher_order_shrinkage_Cent = ridge_higher_order_shrinkage(
++       X, m = m, centeredCov = TRUE, verbose = 0)
++   
++   oracle = prec_oracle_higher_order_shrinkage(
++       X = X, m = m, Sigma = Sigma, nameEstimator = "ridge",
++       centeredCov = TRUE,method_invM = "recursive", verbose = 0)
++       
++   print(LossInverseFrobenius2(precision_higher_order_shrinkage_Cent, Sigma))
++   print(LossInverseFrobenius2(oracle, Sigma))
++   cat("optimal t = ", get_t(precision_higher_order_shrinkage_Cent),
++       " (BF) ,  ", get_t(oracle), " (oracle) \n")
++   
++   cat("MPR: \n")
++   precision_higher_order_shrinkage_Cent = MPR_higher_order_shrinkage(
++       X, m = m, centeredCov = TRUE, verbose = 0)
++   
++   oracle = prec_oracle_higher_order_shrinkage(
++       X = X, m = m, Sigma = Sigma, nameEstimator = "MPR",
++       centeredCov = TRUE, method_invM = "recursive", verbose = 0)
++       
++   print(LossInverseFrobenius2(precision_higher_order_shrinkage_Cent, Sigma))
++   print(LossInverseFrobenius2(oracle, Sigma))
++   cat("optimal t = ", get_t(precision_higher_order_shrinkage_Cent),
++       " (BF) ,  ", get_t(oracle), " (oracle) \n")
++ }
+
+m =  0 
+MP: 
+[1] 0.2413555
+[1] 0.2413511
+ridge: 
+[1] 0.2413555
+[1] 0.2413511
+optimal t =    (BF) ,     (oracle) 
+MPR: 
+[1] 0.2413555
+[1] 0.2413511
+optimal t =    (BF) ,     (oracle) 
+
+m =  1 
+MP: 
+[1] 0.2415017
+[1] 0.2408941
+ridge: 
+[1] 0.2319601
+[1] 0.2300395
+optimal t =  0.09586778  (BF) ,   0.7458868  (oracle) 
+MPR: 
+[1] 0.2361936
+[1] 0.2301875
+optimal t =  0.629812  (BF) ,   2.30129  (oracle) 
+
+m =  2 
+MP: 
+[1] 0.241053
+[1] 0.2395798
+ridge: 
+[1] 0.2533003
+[1] 0.2300393
+optimal t =  2.30129  (BF) ,   0.7458868  (oracle) 
+MPR: 
+[1] 0.245935
+[1] 0.2301813
+optimal t =  0.629812  (BF) ,   2.30129  (oracle) 
+
+m =  3 
+MP: 
+[1] 0.3010612
+[1] 0.2387823
+ridge: 
+[1] 0.2559336
+[1] 0.229901
+optimal t =  0.6994569  (BF) ,   0.2583725  (oracle) 
+MPR: 
+[1] 0.2564494
+[1] 0.2299934
+optimal t =  0.629812  (BF) ,   2.30129  (oracle) 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("prec_oracle_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("quadratic_losses")
+> ### * quadratic_losses
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: quadratic_losses
+> ### Title: Quadratic losses of the estimator of a matrix
+> ### Aliases: quadratic_losses NormFrobenius2 DistanceFrobenius2
+> ###   LossFrobenius2 LossFrobenius2.matrix LossFrobenius2.PrecisionMatrix
+> ###   LossFrobenius2.CovarianceMatrix LossInverseFrobenius2
+> ###   LossInverseFrobenius2.matrix LossInverseFrobenius2.PrecisionMatrix
+> ###   DistanceEuclideanEigenvalues2 LossEuclideanEigenvalues2
+> ###   LossEuclideanEigenvalues2.matrix
+> ###   LossEuclideanEigenvalues2.PrecisionMatrix
+> ###   LossEuclideanEigenvalues2.CovarianceMatrix
+> 
+> ### ** Examples
+> 
+> M = diag(c(1,2,3))
+> NormFrobenius2(M, normalized = TRUE)
+[1] 4.666667
+> NormFrobenius2(M, normalized = FALSE)
+[1] 14
+> 
+> X <- MASS::mvrnorm(n = 100, mu = rep(0,3), Sigma = M)
+> estimatedCov_sample = cov(X)
+> 
+> # Losses for estimation of the covariance
+> LossFrobenius2(estimatedCov_sample, M, type = "covariance")
+[1] 0.1265075
+> LossEuclideanEigenvalues2(estimatedCov_sample, M, type = "covariance")
+[1] 0.1214784
+> 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("quadratic_losses", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ridge")
+> ### * ridge
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ridge
+> ### Title: Plain Ridge (Tikhonov) estimator without shrinkage
+> ### Aliases: ridge
+> 
+> ### ** Examples
+> 
+> 
+> n = 100
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma = Sigma)
+> 
+> for (t in c(0.2, 0.5, 1)){
++   precision_ridge = ridge(X, t = t)
++   
++   cat("t = ", t,
++       ", loss =", LossFrobenius2(precision_ridge, Sigma = Sigma), "\n")
++ }
+t =  0.2 , loss = 37.59183 
+t =  0.5 , loss = 45.02728 
+t =  1 , loss = 49.88707 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ridge", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ridge_higher_order_shrinkage")
+> ### * ridge_higher_order_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ridge_higher_order_shrinkage
+> ### Title: Ridge higher order shrinkage
+> ### Aliases: ridge_higher_order_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 10
+> p = 2 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> 
+> # Fixed regularization parameter
+> 
+> for (m in 0:2){
++   cat("m = ", m, "\n")
++   precision_fixed_t = ridge_higher_order_shrinkage(X, m = m, t = 10)
++       
++   cat("loss = ", LossFrobenius2(precision_fixed_t, Sigma = Sigma), "\n")
++   print(coef(precision_fixed_t))
++   cat("\n")
++ }
+m =  0 
+loss =  131.9573 
+   alpha 
+1.189468 
+
+m =  1 
+loss =  129.9712 
+  alpha_0   alpha_1 
+-1.454023 29.024559 
+
+m =  2 
+loss =  130.3573 
+    alpha_0     alpha_1     alpha_2 
+  -22.74162   508.66255 -2673.49260 
+
+> 
+> # Select the regularization parameter automatically
+> 
+> for (m in 0:2){
++   cat("m = ", m, "\n")
++   precision_optimized_t = ridge_higher_order_shrinkage(X, m = m)
++       
++   cat("loss = ", LossFrobenius2(precision_optimized_t, Sigma = Sigma), "\n")
++   
++   if (m>0){ cat("t = ", get_t(precision_optimized_t), "\n") }
++   print(coef(precision_optimized_t))
++   cat("\n")
++ }
+m =  0 
+loss =  131.9573 
+   alpha 
+1.189468 
+
+m =  1 
+loss =  129.9866 
+t =  3.346518 
+  alpha_0   alpha_1 
+0.1351355 4.3944981 
+
+m =  2 
+loss =  133.1717 
+t =  1.016898 
+   alpha_0    alpha_1    alpha_2 
+ -2.738965  15.586779 -11.986654 
+
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ridge_higher_order_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ridge_shrinkage")
+> ### * ridge_shrinkage
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ridge_shrinkage
+> ### Title: Ridge shrinkage estimator with general target
+> ### Aliases: ridge_shrinkage
+> 
+> ### ** Examples
+> 
+> 
+> n = 20
+> p = 5 * n
+> mu = rep(0, p)
+> 
+> # Generate Sigma
+> X0 <- MASS::mvrnorm(n = 10*p, mu = mu, Sigma = diag(p))
+> H <- eigen(t(X0) %*% X0)$vectors
+> Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+> 
+> # Generate example dataset
+> X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+> precision_ridge_shrinkage_Cent = ridge_shrinkage(X, centeredCov = TRUE)
+>     
+> precision_ridge_shrinkage_NoCent = ridge_shrinkage(X, centeredCov = FALSE)
+> 
+> LossFrobenius2(precision_ridge_shrinkage_Cent, Sigma = Sigma)
+[1] 52.83503
+> LossFrobenius2(precision_ridge_shrinkage_NoCent, Sigma = Sigma)
+[1] 53.01943
+> 
+> 
+> precision_ridge_shrinkage_Cent_oracle = 
++   ridge_shrinkage(X, centeredCov = TRUE, Pi0 = solve(Sigma))
+> 
+> LossFrobenius2(precision_ridge_shrinkage_Cent_oracle, Sigma = Sigma)
+[1] 8.137632
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ridge_shrinkage", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ridge_shrinkage_Wang")
+> ### * ridge_shrinkage_Wang
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ridge_shrinkage_Wang
+> ### Title: Optimal ridge shrinkage for estimation of the precision matrix
+> ###   by Wang et al. (2015)
+> ### Aliases: ridge_shrinkage_Wang
+> 
+> ### ** Examples
+> 
+> p = 200
+> Sigma = diag(seq(1, 0.02, length.out = p))
+> mu = rep(0, p)
+> X <- MASS::mvrnorm(n = 100, mu = mu, Sigma=Sigma)
+> precision_OptimalRidge = ridge_shrinkage_Wang(X)
+> 
+> precisionTrue = solve(Sigma)
+> 
+> estimatedCov_NLshrink = cov_analytical_NL_shrinkage(X)
+> estimatedCov_QISshrink = cov_quadratic_inverse_shrinkage(X)
+> 
+> precision_NLshrink = solve(estimatedCov_NLshrink)
+> precision_QISshrink = solve(estimatedCov_QISshrink)
+> 
+> LossFrobenius2(precision_OptimalRidge, Sigma = Sigma)
+[1] 46.06383
+> LossFrobenius2(precision_NLshrink, Sigma = Sigma, type = "precision matrix")
+[1] 42.63143
+> LossFrobenius2(precision_QISshrink, Sigma = Sigma, type = "precision matrix")
+[1] 42.37278
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ridge_shrinkage_Wang", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> ### * <FOOTER>
+> ###
+> cleanEx()
+> options(digits = 7L)
+> base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
+Time elapsed:  10.415 1.328 11.796 0 0 
+> grDevices::dev.off()
+null device 
+          1 
+> ###
+> ### Local variables: ***
+> ### mode: outline-minor ***
+> ### outline-regexp: "\\(> \\)?### [*]+" ***
+> ### End: ***
+> quit('no')
