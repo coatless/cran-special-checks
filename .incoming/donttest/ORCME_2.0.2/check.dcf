@@ -1,0 +1,9 @@
+Package: ORCME
+Version: 2.0.2
+Queue: donttest
+Submitted: trial
+Status: 1 ERROR, 1 NOTE
+R: r91153
+Container: ghcr.io/coatless/docker-r-check@sha256:5b1fa930fe51f5d790fab64288b91f93017cd4a433d7d775729cb02a243ba91e
+Minutes: 0
+Run: https://github.com/coatless/cran-special-checks/actions/runs/51732179215
