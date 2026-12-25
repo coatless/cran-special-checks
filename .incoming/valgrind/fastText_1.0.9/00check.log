@@ -6,7 +6,7 @@
     GNU Fortran (Debian 16.2.0-9) 16.2.0
 * running under: Debian GNU/Linux forky/sid
 * using session charset: UTF-8
-* current time: 2026-12-25 05:33:56 UTC
+* current time: 2026-12-25 05:48:08 UTC
 * using option ‘--use-valgrind’
 * checking for file ‘fastText/DESCRIPTION’ ... OK
 * checking extension type ... Package
@@ -21,7 +21,7 @@
 * checking for portable file names ... OK
 * checking for sufficient/correct file permissions ... OK
 * checking serialization versions ... OK
-* checking whether package ‘fastText’ can be installed ... [26s/26s] OK
+* checking whether package ‘fastText’ can be installed ... [29s/29s] OK
 * used C++ compiler: ‘g++ (Debian 16.2.0-9) 16.2.0’
 * checking package directory ... OK
 * checking for future file timestamps ... OK
@@ -44,7 +44,7 @@
 * checking S3 generic/method consistency ... OK
 * checking replacement functions ... OK
 * checking foreign function calls ... OK
-* checking R code for possible problems ... [4s/4s] OK
+* checking R code for possible problems ... [5s/5s] OK
 * checking Rd files ... [0s/0s] OK
 * checking Rd metadata ... OK
 * checking Rd line widths ... OK
@@ -66,10 +66,10 @@
 * checking compiled code ... OK
 * checking installed files from ‘inst/doc’ ... OK
 * checking files in ‘vignettes’ ... OK
-* checking examples ... [32s/32s] OK
+* checking examples ... [28s/28s] OK
 * checking for unstated dependencies in ‘tests’ ... OK
-* checking tests ... [254s/260s] ERROR
-  Running ‘testthat.R’ [254s/260s]
+* checking tests ... [210s/216s] ERROR
+  Running ‘testthat.R’ [210s/216s]
 Running the tests in ‘tests/testthat.R’ failed.
 Complete output:
   > library(testthat)
@@ -87,92 +87,91 @@ Complete output:
   Number of words:  308
   Number of labels: 86
   
-  Progress: 100.0% words/sec/thread:  118099 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
-  ==1847== Conditional jump or move depends on uninitialised value(s)
-  ==1847==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
-  ==1847==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
-  ==1847==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
-  ==1847==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
-  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
-  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
-  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
-  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
-  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
-  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
-  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
-  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
-  ==1847== 
-  ==1847== Conditional jump or move depends on uninitialised value(s)
-  ==1847==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
-  ==1847==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
-  ==1847==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
-  ==1847==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
-  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
-  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
-  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
-  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
-  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
-  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
-  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
-  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
-  ==1847== 
-  ==1847== Conditional jump or move depends on uninitialised value(s)
-  ==1847==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
-  ==1847==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
-  ==1847==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
-  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
-  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
-  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
-  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
-  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
-  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
-  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
-  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
-  ==1847==    by 0x49F4236: do_begin (eval.c:2999)
-  ==1847== 
-  ==1847== Conditional jump or move depends on uninitialised value(s)
-  ==1847==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
-  ==1847==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
-  ==1847==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
-  ==1847==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
-  ==1847==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
-  ==1847==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7667)
-  ==1847==    by 0x49F007A: bcEval (eval.c:7652)
-  ==1847==    by 0x49F04A2: Rf_eval (eval.c:1167)
-  ==1847==    by 0x49F252E: R_execClosure (eval.c:2400)
-  ==1847==    by 0x49F337E: applyClosure_core (eval.c:2316)
-  ==1847==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
-  ==1847==    by 0x49F0703: Rf_eval (eval.c:1278)
-  ==1847==    by 0x49F0F36: forcePromise.part.0 (eval.c:976)
-  ==1847== 
+  Progress: 100.0% words/sec/thread:  112985 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
+  ==1848== Conditional jump or move depends on uninitialised value(s)
+  ==1848==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
+  ==1848==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1848==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
+  ==1848==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
+  ==1848==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1848==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1848==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1848==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1848==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1848==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1848==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1848==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1848== 
+  ==1848== Conditional jump or move depends on uninitialised value(s)
+  ==1848==    at 0x16406CE8: fasttext::FastText::checkModel(std::istream&) (fasttext.cc:143)
+  ==1848==    by 0x1640EEA1: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1848==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
+  ==1848==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
+  ==1848==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1848==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1848==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1848==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1848==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1848==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1848==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1848==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1848== 
+  ==1848== Conditional jump or move depends on uninitialised value(s)
+  ==1848==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1848==    by 0x164172BB: predict(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:520)
+  ==1848==    by 0x1641B2E1: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:915)
+  ==1848==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1848==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1848==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1848==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1848==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1848==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1848==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1848==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1848==    by 0x49F4236: do_begin (eval.c:2999)
+  ==1848== 
+  ==1848== Conditional jump or move depends on uninitialised value(s)
+  ==1848==    at 0x1640EEA4: fasttext::FastText::loadModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (fasttext.cc:201)
+  ==1848==    by 0x16416BFD: dump(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:808)
+  ==1848==    by 0x1641AA63: give_args_fasttext(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool) (main.cc:917)
+  ==1848==    by 0x163EF33E: _fastText_give_args_fasttext (RcppExports.cpp:134)
+  ==1848==    by 0x499E8E9: R_doDotCall (dotcode.c:787)
+  ==1848==    by 0x49DF9A4: bcEval_loop (eval.c:8840)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7667)
+  ==1848==    by 0x49F007A: bcEval (eval.c:7652)
+  ==1848==    by 0x49F04A2: Rf_eval (eval.c:1167)
+  ==1848==    by 0x49F252E: R_execClosure (eval.c:2400)
+  ==1848==    by 0x49F337E: applyClosure_core (eval.c:2316)
+  ==1848==    by 0x49F0703: Rf_applyClosure (eval.c:2335)
+  ==1848==    by 0x49F0703: Rf_eval (eval.c:1278)
+  ==1848==    by 0x49F0F36: forcePromise.part.0 (eval.c:976)
+  ==1848== 
   Saving _problems/test-F6-61.R
   
   Read 0M words
   Number of words:  8
   Number of labels: 0
   
-  Progress: 100.0% words/sec/thread:     896 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
-  Progress: 100.0% words/sec/thread:     896 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:    1154 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:    1154 lr:  0.000000 loss:  4.070836 ETA:   0h 0m
   
   Read 0M words
   Number of words:  8
   Number of labels: 0
   
-  Progress: 100.0% words/sec/thread:     919 lr:  0.000000 loss:  4.086728 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:    1197 lr:  0.000000 loss:  4.086728 ETA:   0h 0m
   
   Read 0M words
   Number of words:  308
   Number of labels: 86
   
-  Progress: 100.0% words/sec/thread:   30693 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
-  Progress: 100.0% words/sec/thread:   30588 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:  120410 lr:  0.000000 loss:  4.610671 ETA:   0h 0m
   N	11
   P@5	0.018
   R@5	0.071
@@ -181,8 +180,7 @@ Complete output:
   Number of words:  8
   Number of labels: 0
   
-  Progress: 100.0% words/sec/thread:     943 lr:  0.000000 loss:  4.077515 ETA:   0h 0m
-  Progress: 100.0% words/sec/thread:     943 lr:  0.000000 loss:  4.077515 ETA:   0h 0m
+  Progress: 100.0% words/sec/thread:    1130 lr:  0.000000 loss:  4.077515 ETA:   0h 0m
   Loading model /build/CRAN/fastText.Rcheck/tests/testthat/save_model_vecs/word_vectors.bin
   The 'fasttext' algorithm starts ...
   Conversion of the predicted labels and probabilities for k = 1 ... 
@@ -217,28 +215,31 @@ Complete output:
   Error:
   ! Test failures.
   Execution halted
-  ==1847== 
-  ==1847== HEAP SUMMARY:
-  ==1847==     in use at exit: 185,329,788 bytes in 39,105 blocks
-  ==1847==   total heap usage: 6,793,457 allocs, 6,754,352 frees, 28,043,758,003 bytes allocated
-  ==1847== 
-  ==1847== LEAK SUMMARY:
-  ==1847==    definitely lost: 0 bytes in 0 blocks
-  ==1847==    indirectly lost: 0 bytes in 0 blocks
-  ==1847==      possibly lost: 0 bytes in 0 blocks
-  ==1847==    still reachable: 185,329,788 bytes in 39,105 blocks
-  ==1847==         suppressed: 0 bytes in 0 blocks
-  ==1847== Rerun with --leak-check=full to see details of leaked memory
-  ==1847== 
-  ==1847== Use --track-origins=yes to see where uninitialised values come from
-  ==1847== For lists of detected and suppressed errors, rerun with: -s
-  ==1847== ERROR SUMMARY: 15 errors from 4 contexts (suppressed: 0 from 0)
+  ==1848== 
+  ==1848== HEAP SUMMARY:
+  ==1848==     in use at exit: 185,356,645 bytes in 39,111 blocks
+  ==1848==   total heap usage: 6,496,051 allocs, 6,456,940 frees, 28,036,875,459 bytes allocated
+  ==1848== 
+  ==1848== LEAK SUMMARY:
+  ==1848==    definitely lost: 0 bytes in 0 blocks
+  ==1848==    indirectly lost: 0 bytes in 0 blocks
+  ==1848==      possibly lost: 0 bytes in 0 blocks
+  ==1848==    still reachable: 185,356,645 bytes in 39,111 blocks
+  ==1848==         suppressed: 0 bytes in 0 blocks
+  ==1848== Rerun with --leak-check=full to see details of leaked memory
+  ==1848== 
+  ==1848== Use --track-origins=yes to see where uninitialised values come from
+  ==1848== For lists of detected and suppressed errors, rerun with: -s
+  ==1848== ERROR SUMMARY: 15 errors from 4 contexts (suppressed: 0 from 0)
 * checking for unstated dependencies in vignettes ... OK
 * checking package vignettes ... OK
-* checking re-building of vignette outputs ... [12s/12s] OK
+* checking re-building of vignette outputs ... [11s/11s] OK
 * checking PDF version of manual ... [2s/2s] OK
 * checking HTML version of manual ... [0s/0s] OK
 * checking for non-standard things in the check directory ... OK
 * checking for detritus in the temp directory ... OK
 * DONE
 Status: 1 ERROR
+
+** A sanitizer or valgrind reported errors in these files, which are next to this log. The first line of each: **
+tests/testthat.Rout.fail: ==1848== ERROR SUMMARY: 15 errors from 4 contexts (suppressed: 0 from 0)

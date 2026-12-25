@@ -1,9 +1,10 @@
 Package: fastText
 Version: 1.0.9
 Queue: valgrind
-Submitted: trial
+Submitted: trial-2
 Status: 1 ERROR
 R: r91153
 Container: ghcr.io/coatless/docker-r-check@sha256:507bcf29a844007cbc7dd8d75ec832a7829c34e2c172901af7c0a6f0957fd04c
-Minutes: 6
-Run: https://github.com/coatless/cran-special-checks/actions/runs/51732125684
+Minutes: 5
+Run: https://github.com/coatless/cran-special-checks/actions/runs/51733986190
+Reports: tests/testthat.Rout.fail
