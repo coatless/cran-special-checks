@@ -14,6 +14,8 @@ Run `./sync.sh` again for the newest results. They are in
 [linux-arm64 checks][arm64], and the containers come from
 [docker-r-check][images].
 
+Licensed under GPL (>= 2), as R is.
+
 [queues]: https://cran.r-project.org/incoming/special/
 [arm64]: https://github.com/r-devel/linux-arm64-checks
 [images]: https://github.com/coatless/docker-r-check
