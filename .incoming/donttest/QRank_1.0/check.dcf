@@ -1,9 +1,0 @@
-Package: QRank
-Version: 1.0
-Queue: donttest
-Submitted: trial
-Status: 1 ERROR
-R: r91153
-Container: ghcr.io/coatless/docker-r-check@sha256:5b1fa930fe51f5d790fab64288b91f93017cd4a433d7d775729cb02a243ba91e
-Minutes: 0
-Run: https://github.com/coatless/cran-special-checks/actions/runs/51732174309

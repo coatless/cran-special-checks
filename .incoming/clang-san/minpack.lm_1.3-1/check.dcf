@@ -1,9 +1,0 @@
-Package: minpack.lm
-Version: 1.3-1
-Queue: clang-san
-Submitted: trial
-Status: OK
-R: r91153
-Container: ghcr.io/coatless/docker-r-check@sha256:3ede38b1c91e8fb4a6a774dc28ed489c427c1bec257308f2d2c61ed4b7daf16f
-Minutes: 1
-Run: https://github.com/coatless/cran-special-checks/actions/runs/51732105885

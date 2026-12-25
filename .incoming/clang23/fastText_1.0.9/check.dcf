@@ -1,9 +1,0 @@
-Package: fastText
-Version: 1.0.9
-Queue: clang23
-Submitted: trial
-Status: OK
-R: r91153
-Container: ghcr.io/coatless/docker-r-check@sha256:8e61a6e936ef32d3564a95ec6d16653ed91ba2ac0274bc704a747adba8624749
-Minutes: 1
-Run: https://github.com/coatless/cran-special-checks/actions/runs/51732164958

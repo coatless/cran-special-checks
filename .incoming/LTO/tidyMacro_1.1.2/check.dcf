@@ -1,9 +1,0 @@
-Package: tidyMacro
-Version: 1.1.2
-Queue: LTO
-Submitted: trial
-Status: 1 WARNING
-R: r91153
-Container: ghcr.io/coatless/docker-r-check@sha256:85884281eab6351b861cee39e87a5ca769a1eac23c80a991e67c9c1d666c617a
-Minutes: 4
-Run: https://github.com/coatless/cran-special-checks/actions/runs/51732155205
