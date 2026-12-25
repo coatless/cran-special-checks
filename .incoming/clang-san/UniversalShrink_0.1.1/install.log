@@ -1,0 +1,22 @@
+* installing *source* package ‘UniversalShrink’ ...
+** this is package ‘UniversalShrink’ version ‘0.1.1’
+** package ‘UniversalShrink’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C++ compiler: ‘Debian clang version 23.1.9 (++20261222103720+e3402e4cd501-1~exp1~20261222103851.115)’
+clang++-23 -stdlib=libc++ -fsanitize=address,undefined -fno-sanitize=float-divide-by-zero -fno-sanitize=alignment -fno-omit-frame-pointer -frtti -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3   -fpic  -g -O3 -Wall -pedantic   -c RcppExports.cpp -o RcppExports.o
+clang++-23 -stdlib=libc++ -fsanitize=address,undefined -fno-sanitize=float-divide-by-zero -fno-sanitize=alignment -fno-omit-frame-pointer -frtti -std=gnu++20 -I"/build/include" -DNDEBUG  -I'/build/CRAN/Library/Rcpp/include' -I/usr/local/include -DUSE_TYPE_CHECKING_STRICT -D_FORTIFY_SOURCE=3   -fpic  -g -O3 -Wall -pedantic   -c bell_polynomials.cpp -o bell_polynomials.o
+clang++-23 -stdlib=libc++ -fsanitize=address,undefined -fno-sanitize=float-divide-by-zero -fno-sanitize=alignment -fno-omit-frame-pointer -frtti -std=gnu++20 -shared -L/build/lib -Wl,-O1 -o UniversalShrink.so RcppExports.o bell_polynomials.o -L/build/lib -lR
+installing to /build/CRAN/UniversalShrink.Rcheck/00LOCK-UniversalShrink/00new/UniversalShrink/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (UniversalShrink)
