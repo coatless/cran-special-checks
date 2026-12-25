@@ -3,7 +3,8 @@
 #
 #   check.sh <queue> <pkg_version.tar.gz> <output directory>
 #
-# Writes 00check.log, install.log and check.dcf. Exits 0 when R CMD check
+# Writes 00check.log, install.log and check.dcf, and to reports/ any output
+# with a sanitizer or valgrind report in it. Exits 0 when R CMD check
 # gave an answer, whatever it was, and 1 when it could not run.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -50,6 +51,9 @@ spent=$(((SECONDS - start + 30) / 60))
 check="$stage/result"; mkdir "$check"
 docker cp -q "$box:/build/CRAN/$package.Rcheck/00check.log" "$check/" 2>/dev/null || true
 docker cp -q "$box:/build/CRAN/$package.Rcheck/00install.out" "$check/" 2>/dev/null || true
+docker cp -q "$box:/build/CRAN/$package.Rcheck" "$check/" 2>/dev/null || true
+# A package can leave links behind, and those are not to be followed here.
+find "$check" -type l -delete 2>/dev/null || true
 [ -s "$check/00check.log" ] || { tail -n 40 "$out/console.log"; die "no check log for $file, the container exited $rc"; }
 cp "$check/00check.log" "$out/00check.log"
 cp "$check/00install.out" "$out/install.log" 2>/dev/null || echo "There is no installation log." >"$out/install.log"
@@ -70,6 +74,7 @@ fi
     echo "Minutes: $spent"
     [ -z "${RUN_URL:-}" ] || echo "Run: $RUN_URL"
 } >"$out/check.dcf"
+[ ! -d "$check/$package.Rcheck" ] || "$here/reports.sh" "$check/$package.Rcheck" "$out"
 cat "$out/check.dcf"
 # A dependency that would not install may be the network's fault.
 if grep -q -E 'Packages? (required|suggested) but not available|required but not available' "$out/00check.log"; then

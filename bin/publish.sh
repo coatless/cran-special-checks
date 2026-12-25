@@ -29,6 +29,7 @@ elif grep -q '^Incomplete: ' "$from/check.dcf" && [ "$attempt" -lt 3 ]; then
     die "attempt $attempt could not install every dependency, it will be tried again"
 fi
 status="$(sed -n 's/^Status: //p' "$from/check.dcf")"
+! grep -q '^Reports: ' "$from/check.dcf" || status="$status, with reports"
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,6 +37,10 @@ put() {
     git fetch --quiet origin main && git reset --quiet --hard origin/main || return 1
     rm -rf ".incoming/$queue/$name"
     mkdir -p ".incoming/$queue/$name"
+    if [ -d "$from/reports" ]; then
+        (cd "$from/reports" && find . -type f \( -name '*.Rout' -o -name '*.Rout.fail' -o -name build_vignettes.log \) \
+            -print0 | tar -cf - --null -T -) | tar -xf - -C ".incoming/$queue/$name"
+    fi
     cp "$from/00check.log" "$from/install.log" "$from/check.dcf" ".incoming/$queue/$name/"
     git add -A ".incoming/$queue"
     git diff --cached --quiet && return 0

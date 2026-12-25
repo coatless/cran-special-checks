@@ -32,6 +32,12 @@ SUBMITTED=2026-12-21T08:00 "$t/one/bin/publish.sh" LTO b_2.0.tar.gz "$t/none" 3
 result r3 "1 ERROR"; echo "Incomplete: a dependency could not be installed" >>"$t/r3/check.dcf"
 no "$t/one/bin/publish.sh" LTO c_1.tar.gz "$t/r3" 2
 "$t/one/bin/publish.sh" LTO c_1.tar.gz "$t/r3" 3
+# Output with a report in it is published next to the logs. Nothing else is,
+# and it cannot take the place of a log.
+result r4 OK; echo "Reports: d-Ex.Rout tests/x.Rout" >>"$t/r4/check.dcf"; mkdir -p "$t/r4/reports/tests"
+for f in d-Ex.Rout tests/x.Rout 00check.log run.sh; do echo "report" >"$t/r4/reports/$f"; done
+"$t/one/bin/publish.sh" gcc-san d_1.tar.gz "$t/r4" 1
+ok test "$(git -C "$t/origin" log -1 --format=%s main)" = "gcc-san: d_1, OK, with reports"
 no "$t/one/bin/publish.sh" nowhere a_1.0.tar.gz "$t/r1" 1
 no "$t/one/bin/publish.sh" LTO "../a_1.0.tar.gz" "$t/r1" 1
 echo stray >"$t/copy/.incoming/stray"
@@ -39,4 +45,7 @@ echo stray >"$t/copy/.incoming/stray"
 ok grep -qx "Submitted: 2026-12-21T08:00" "$t/copy/.incoming/LTO/b_2.0/check.dcf"
 ok test -s "$t/copy/.incoming/LTO/c_1/00check.log"
 ok test ! -e "$t/copy/.incoming/stray"
+ok test "$(cd "$t/copy/.incoming/gcc-san/d_1" && find . -type f | sort | tr '\n' ' ')" = \
+    "./00check.log ./check.dcf ./d-Ex.Rout ./install.log ./tests/x.Rout "
+ok grep -qx "\* checking" "$t/copy/.incoming/gcc-san/d_1/00check.log"
 echo "publish.sh and sync.sh: all tests passed"

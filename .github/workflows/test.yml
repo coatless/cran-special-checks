@@ -17,4 +17,5 @@ jobs:
       - run: python3 tests/queues-test.py
       - run: tests/published-test.sh
       - run: tests/publish-test.sh
+      - run: tests/reports-test.sh
       - run: shellcheck -x -P bin bin/*.sh sync.sh tests/*.sh
