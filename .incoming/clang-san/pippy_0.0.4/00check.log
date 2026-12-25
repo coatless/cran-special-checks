@@ -6,7 +6,7 @@
     Debian flang version 23.1.9 (++20261222103720+e3402e4cd501-1~exp1~20261222103851.115)
 * running under: Debian GNU/Linux forky/sid
 * using session charset: UTF-8
-* current time: 2026-12-25 05:32:32 UTC
+* current time: 2026-12-25 05:47:48 UTC
 * checking for file ‘pippy/DESCRIPTION’ ... OK
 * checking extension type ... Package
 * this is package ‘pippy’ version ‘0.0.4’
@@ -59,7 +59,7 @@
 * checking compiled code ... OK
 * checking installed files from ‘inst/doc’ ... OK
 * checking files in ‘vignettes’ ... OK
-* checking examples ... [1s/1s] OK
+* checking examples ... [2s/2s] OK
 * checking for unstated dependencies in ‘tests’ ... OK
 * checking tests ... [7s/4s] ERROR
   Running ‘testthat.R’ [7s/3s]
@@ -83,126 +83,126 @@ Complete output:
   Loading required namespace: testthat
   Starting 2 test processes.
   > test-hash.R: =================================================================
-  > test-hash.R: ==1765==ERROR: AddressSanitizer: global-buffer-overflow on address 0x7f416932d324 at pc 0x55d87bde4b60 bp 0x7ffeea31c5b0 sp 0x7ffeea31bd70
-  > test-hash.R: READ of size 8 at 0x7f416932d324 thread T0
-  > test-hash.R:     #0 0x55d87bde4b5f in __asan_memcpy (/build/bin/exec/R+0xdab5f) (BuildId: 699e4eeb9a8d6101781587ca26919ab3b95502be)
-  > test-hash.R:     #1 0x7f416930e7cd in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:10
-  > test-hash.R:     #2 0x7f416930e7cd in XXH3_update /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/./xxhash.h:6758:33
-  > test-hash.R:     #3 0x7f416930e7cd in XXH3_update_regular /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/./xxhash.h:6827:36
-  > test-hash.R:     #4 0x7f416930e311 in hash_object /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c
-  > test-hash.R:     #5 0x7f416930cff4 in hash_impl /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:203:5
-  > test-hash.R:     #6 0x7f416d1d5429 in R_ExecWithCleanup /home/rbuild/src/R/src/main/context.c:924:22
-  > test-hash.R:     #7 0x7f416930caf2 in hash_ /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:109:12
-  > test-hash.R:     #8 0x7f416d244258 in R_doDotCall /home/rbuild/src/R/src/main/dotcode.c:771:11
-  > test-hash.R:     #9 0x7f416d3f714c in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8840:21
-  > test-hash.R:     #10 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #11 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #12 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #13 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #14 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #15 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #16 0x7f416d23576f in do_External /home/rbuild/src/R/src/main/dotcode.c:590:11
-  > test-hash.R:     #17 0x7f416d3f4f46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
-  > test-hash.R:     #18 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #19 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #20 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #21 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #22 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #23 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #24 0x7f416d3b34f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
-  > test-hash.R:     #25 0x7f416d39f5e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
-  > test-hash.R:     #26 0x7f416d3bde1b in do_eval /home/rbuild/src/R/src/main/eval.c:3973:13
-  > test-hash.R:     #27 0x7f416d3f4f46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
-  > test-hash.R:     #28 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #29 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #30 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #31 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #32 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #33 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #34 0x7f416d3be4aa in do_eval /home/rbuild/src/R/src/main/eval.c:3991:9
-  > test-hash.R:     #35 0x7f416d3f4f46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
-  > test-hash.R:     #36 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #37 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #38 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #39 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #40 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #41 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #42 0x7f416d3b34f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
-  > test-hash.R:     #43 0x7f416d39f5e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
-  > test-hash.R:     #44 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #45 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #46 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #47 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #48 0x7f416d15bdbd in do_docall /home/rbuild/src/R/src/main/coerce.c:2788:12
-  > test-hash.R:     #49 0x7f416d3f4f46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
-  > test-hash.R:     #50 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #51 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #52 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #53 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #54 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #55 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #56 0x7f416d15bdbd in do_docall /home/rbuild/src/R/src/main/coerce.c:2788:12
-  > test-hash.R:     #57 0x7f416d3f4f46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
-  > test-hash.R:     #58 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #59 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #60 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #61 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #62 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #63 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #64 0x7f416d3a119f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
-  > test-hash.R:     #65 0x7f416d441dc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
-  > test-hash.R:     #66 0x7f416d410e1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
-  > test-hash.R:     #67 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #68 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #69 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #70 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #71 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #72 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #73 0x7f416d3b34f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
-  > test-hash.R:     #74 0x7f416d39f5e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
-  > test-hash.R:     #75 0x7f416d3a119f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
-  > test-hash.R:     #76 0x7f416d441dc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
-  > test-hash.R:     #77 0x7f416d410e1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
-  > test-hash.R:     #78 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #79 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #80 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #81 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #82 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #83 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #84 0x7f416d3a119f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
-  > test-hash.R:     #85 0x7f416d441dc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
-  > test-hash.R:     #86 0x7f416d410e1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
-  > test-hash.R:     #87 0x7f416d3a0b28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
-  > test-hash.R:     #88 0x7f416d39f221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
-  > test-hash.R:     #89 0x7f416d3a8d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
-  > test-hash.R:     #90 0x7f416d3a45e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
-  > test-hash.R:     #91 0x7f416d3a2836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
-  > test-hash.R:     #92 0x7f416d39fb69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
-  > test-hash.R:     #93 0x7f416d3b34f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
-  > test-hash.R:     #94 0x7f416d39f5e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
-  > test-hash.R:     #95 0x7f416d4f0ee5 in Rf_ReplIteration /home/rbuild/src/R/src/main/main.c:264:23
-  > test-hash.R:     #96 0x7f416d4f4040 in R_ReplConsole /home/rbuild/src/R/src/main/main.c:319:11
-  > test-hash.R:     #97 0x7f416d4f3e74 in run_Rmainloop /home/rbuild/src/R/src/main/main.c:1239:5
-  > test-hash.R:     #98 0x7f416d4f412a in Rf_mainloop /home/rbuild/src/R/src/main/main.c:1246:5
-  > test-hash.R:     #99 0x55d87be2bbf4 in main /home/rbuild/src/R/src/main/Rmain.c:29:5
-  > test-hash.R:     #100 0x7f416c6d13fd  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a3fd) (BuildId: eafc88f075572afb1ffe8ce2ace301f19a2ada2b)
-  > test-hash.R:     #101 0x7f416c6d151a in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a51a) (BuildId: eafc88f075572afb1ffe8ce2ace301f19a2ada2b)
-  > test-hash.R:     #102 0x55d87bd37394 in _start (/build/bin/exec/R+0x2d394) (BuildId: 699e4eeb9a8d6101781587ca26919ab3b95502be)
+  > test-hash.R: ==1765==ERROR: AddressSanitizer: global-buffer-overflow on address 0x7fd268f3d324 at pc 0x55ae9370eb60 bp 0x7fff5b436d90 sp 0x7fff5b436550
+  > test-hash.R: READ of size 8 at 0x7fd268f3d324 thread T0
+  > test-hash.R:     #0 0x55ae9370eb5f in __asan_memcpy (/build/bin/exec/R+0xdab5f) (BuildId: 699e4eeb9a8d6101781587ca26919ab3b95502be)
+  > test-hash.R:     #1 0x7fd268f1e7cd in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:10
+  > test-hash.R:     #2 0x7fd268f1e7cd in XXH3_update /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/./xxhash.h:6758:33
+  > test-hash.R:     #3 0x7fd268f1e7cd in XXH3_update_regular /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/./xxhash.h:6827:36
+  > test-hash.R:     #4 0x7fd268f1e311 in hash_object /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c
+  > test-hash.R:     #5 0x7fd268f1cff4 in hash_impl /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:203:5
+  > test-hash.R:     #6 0x7fd26cdbf429 in R_ExecWithCleanup /home/rbuild/src/R/src/main/context.c:924:22
+  > test-hash.R:     #7 0x7fd268f1caf2 in hash_ /build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:109:12
+  > test-hash.R:     #8 0x7fd26ce2e258 in R_doDotCall /home/rbuild/src/R/src/main/dotcode.c:771:11
+  > test-hash.R:     #9 0x7fd26cfe114c in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8840:21
+  > test-hash.R:     #10 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #11 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #12 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #13 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #14 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #15 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #16 0x7fd26ce1f76f in do_External /home/rbuild/src/R/src/main/dotcode.c:590:11
+  > test-hash.R:     #17 0x7fd26cfdef46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
+  > test-hash.R:     #18 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #19 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #20 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #21 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #22 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #23 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #24 0x7fd26cf9d4f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
+  > test-hash.R:     #25 0x7fd26cf895e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
+  > test-hash.R:     #26 0x7fd26cfa7e1b in do_eval /home/rbuild/src/R/src/main/eval.c:3973:13
+  > test-hash.R:     #27 0x7fd26cfdef46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
+  > test-hash.R:     #28 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #29 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #30 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #31 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #32 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #33 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #34 0x7fd26cfa84aa in do_eval /home/rbuild/src/R/src/main/eval.c:3991:9
+  > test-hash.R:     #35 0x7fd26cfdef46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
+  > test-hash.R:     #36 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #37 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #38 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #39 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #40 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #41 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #42 0x7fd26cf9d4f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
+  > test-hash.R:     #43 0x7fd26cf895e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
+  > test-hash.R:     #44 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #45 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #46 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #47 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #48 0x7fd26cd45dbd in do_docall /home/rbuild/src/R/src/main/coerce.c:2788:12
+  > test-hash.R:     #49 0x7fd26cfdef46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
+  > test-hash.R:     #50 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #51 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #52 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #53 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #54 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #55 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #56 0x7fd26cd45dbd in do_docall /home/rbuild/src/R/src/main/coerce.c:2788:12
+  > test-hash.R:     #57 0x7fd26cfdef46 in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8285:14
+  > test-hash.R:     #58 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #59 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #60 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #61 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #62 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #63 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #64 0x7fd26cf8b19f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
+  > test-hash.R:     #65 0x7fd26d02bdc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
+  > test-hash.R:     #66 0x7fd26cffae1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
+  > test-hash.R:     #67 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #68 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #69 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #70 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #71 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #72 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #73 0x7fd26cf9d4f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
+  > test-hash.R:     #74 0x7fd26cf895e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
+  > test-hash.R:     #75 0x7fd26cf8b19f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
+  > test-hash.R:     #76 0x7fd26d02bdc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
+  > test-hash.R:     #77 0x7fd26cffae1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
+  > test-hash.R:     #78 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #79 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #80 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #81 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #82 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #83 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #84 0x7fd26cf8b19f in forcePromise /home/rbuild/src/R/src/main/eval.c:976:13
+  > test-hash.R:     #85 0x7fd26d02bdc4 in getvar /home/rbuild/src/R/src/main/eval.c:5999:6
+  > test-hash.R:     #86 0x7fd26cffae1a in bcEval_loop /home/rbuild/src/R/src/main/eval.c:8015:20
+  > test-hash.R:     #87 0x7fd26cf8ab28 in bcEval /home/rbuild/src/R/src/main/eval.c:7667:16
+  > test-hash.R:     #88 0x7fd26cf89221 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1167:8
+  > test-hash.R:     #89 0x7fd26cf92d66 in R_execClosure /home/rbuild/src/R/src/main/eval.c:2400:39
+  > test-hash.R:     #90 0x7fd26cf8e5e8 in applyClosure_core /home/rbuild/src/R/src/main/eval.c:2316:16
+  > test-hash.R:     #91 0x7fd26cf8c836 in Rf_applyClosure /home/rbuild/src/R/src/main/eval.c:2335:16
+  > test-hash.R:     #92 0x7fd26cf89b69 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1278:12
+  > test-hash.R:     #93 0x7fd26cf9d4f2 in do_begin /home/rbuild/src/R/src/main/eval.c:2999:10
+  > test-hash.R:     #94 0x7fd26cf895e0 in Rf_eval /home/rbuild/src/R/src/main/eval.c:1230:12
+  > test-hash.R:     #95 0x7fd26d0daee5 in Rf_ReplIteration /home/rbuild/src/R/src/main/main.c:264:23
+  > test-hash.R:     #96 0x7fd26d0de040 in R_ReplConsole /home/rbuild/src/R/src/main/main.c:319:11
+  > test-hash.R:     #97 0x7fd26d0dde74 in run_Rmainloop /home/rbuild/src/R/src/main/main.c:1239:5
+  > test-hash.R:     #98 0x7fd26d0de12a in Rf_mainloop /home/rbuild/src/R/src/main/main.c:1246:5
+  > test-hash.R:     #99 0x55ae93755bf4 in main /home/rbuild/src/R/src/main/Rmain.c:29:5
+  > test-hash.R:     #100 0x7fd26c2bb3fd  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a3fd) (BuildId: eafc88f075572afb1ffe8ce2ace301f19a2ada2b)
+  > test-hash.R:     #101 0x7fd26c2bb51a in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a51a) (BuildId: eafc88f075572afb1ffe8ce2ace301f19a2ada2b)
+  > test-hash.R:     #102 0x55ae93661394 in _start (/build/bin/exec/R+0x2d394) (BuildId: 699e4eeb9a8d6101781587ca26919ab3b95502be)
   > test-hash.R: 
-  > test-hash.R: 0x7f416932d324 is located 0 bytes after global variable 'ptr_init.a' defined in '/build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:190' (0x7f416932d320) of size 4
+  > test-hash.R: 0x7fd268f3d324 is located 0 bytes after global variable 'ptr_init.a' defined in '/build/CRAN/pippy.Rcheck/00_pkg_src/pippy/src/hash.c:190' (0x7fd268f3d320) of size 4
   > test-hash.R: SUMMARY: AddressSanitizer: global-buffer-overflow (/build/bin/exec/R+0xdab5f) (BuildId: 699e4eeb9a8d6101781587ca26919ab3b95502be) in __asan_memcpy
   > test-hash.R: Shadow bytes around the buggy address:
-  > test-hash.R:   0x7f416932d080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  > test-hash.R:   0x7f416932d100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  > test-hash.R:   0x7f416932d180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  > test-hash.R:   0x7f416932d200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  > test-hash.R:   0x7f416932d280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  > test-hash.R: =>0x7f416932d300: 00 00 00 00[04]f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
-  > test-hash.R:   0x7f416932d380: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
-  > test-hash.R:   0x7f416932d400: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
-  > test-hash.R:   0x7f416932d480: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
-  > test-hash.R:   0x7f416932d500: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
-  > test-hash.R:   0x7f416932d580: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  > test-hash.R:   0x7fd268f3d100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  > test-hash.R:   0x7fd268f3d180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  > test-hash.R:   0x7fd268f3d200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  > test-hash.R:   0x7fd268f3d280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  > test-hash.R: =>0x7fd268f3d300: 00 00 00 00[04]f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d380: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d400: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d480: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d500: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  > test-hash.R:   0x7fd268f3d580: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
   > test-hash.R: Shadow byte legend (one shadow byte represents 8 application bytes):
   > test-hash.R:   Addressable:           00
   > test-hash.R:   Partially addressable: 01 02 03 04 05 06 07 
@@ -258,3 +258,6 @@ Complete output:
 * checking for detritus in the temp directory ... OK
 * DONE
 Status: 1 ERROR
+
+** A sanitizer or valgrind reported errors in these files, which are next to this log. The first line of each: **
+tests/testthat.Rout.fail: > test-hash.R: ==1765==ERROR: AddressSanitizer: global-buffer-overflow on address 0x7fd268f3d324 at pc 0x55ae9370eb60 bp 0x7fff5b436d90 sp 0x7fff5b436550
